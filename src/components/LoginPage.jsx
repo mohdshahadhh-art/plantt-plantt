@@ -74,14 +74,13 @@ export default function LoginPage({ onLoginSuccess, isDarkMode, onToggleTheme })
   };
 
   return (
-    <div className={`min-h-screen ${
-      isDarkMode ? 'bg-[#141816] text-[#e8e5dc]' : 'bg-[#faf8f5] text-[#242622]'
+    <div className={`min-h-screen apple-canvas-bg ${
+      isDarkMode ? 'text-[#e8ede9]' : 'text-[#1f2421]'
     } flex flex-col justify-between transition-colors duration-300 font-sans selection:bg-[#2d5a3f] selection:text-[#faf8f5]`}>
       
       {/* Top Header */}
-      <header className={`border-b ${
-        isDarkMode ? 'border-[#232a25] bg-[#141816]/90' : 'border-[#e8e4dc] bg-[#faf8f5]/90'
-      } backdrop-blur-md px-4 sm:px-12 py-3.5 sm:py-4 flex items-center justify-between text-xs`}>
+      <header className="sticky top-2 sm:top-3 z-40 px-3 sm:px-8">
+        <div className="max-w-6xl mx-auto apple-glass-elevated rounded-2xl sm:rounded-full px-4 sm:px-6 py-3 flex items-center justify-between text-xs">
         
         {/* Brand */}
         <div className="flex items-center gap-2.5 sm:gap-3">
@@ -109,17 +108,13 @@ export default function LoginPage({ onLoginSuccess, isDarkMode, onToggleTheme })
               playGentleTap();
               onToggleTheme();
             }}
-            className={`p-2 rounded-full border transition-colors cursor-pointer ${
-              isDarkMode 
-                ? 'border-[#2a342d] bg-[#1a201c] text-[#c2ccbf] hover:border-[#447b59]' 
-                : 'border-[#dfd8cc] bg-white text-[#525a4f] hover:border-[#2d5a3f]'
-            }`}
+            className="p-2 rounded-full apple-glass-subtle text-[#525a4f] dark:text-[#c2ccbf] hover:scale-105 transition-all cursor-pointer"
             title="Toggle Warm Light / Calm Dark mode"
           >
             {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
         </div>
-
+        </div>
       </header>
 
       {/* Main Container */}
@@ -130,9 +125,7 @@ export default function LoginPage({ onLoginSuccess, isDarkMode, onToggleTheme })
           {/* ART POSTER DISPLAY */}
           <div className="order-2 lg:order-1 lg:col-span-6">
             
-            <div className={`relative border ${
-              isDarkMode ? 'border-[#263129] bg-[#161c18]' : 'border-[#e4ded2] bg-[#ffffff]'
-            } rounded-3xl p-4 sm:p-8 shadow-xl overflow-hidden group transition-all`}>
+            <div className="relative apple-glass rounded-[32px] p-4 sm:p-8 overflow-hidden group transition-all">
               
               {/* Fine architectural guidelines */}
               <div className="absolute top-0 bottom-0 left-20 w-[1px] bg-[#2d5a3f]/10 pointer-events-none hidden sm:block"></div>
@@ -257,9 +250,7 @@ export default function LoginPage({ onLoginSuccess, isDarkMode, onToggleTheme })
           {/* SIGN-IN CARD (Prioritized at top on mobile) */}
           <div className="order-1 lg:order-2 lg:col-span-6">
             
-            <div className={`border ${
-              isDarkMode ? 'border-[#28342c] bg-[#18201a]' : 'border-[#e8e4dc] bg-white'
-            } rounded-3xl p-5 sm:p-9 shadow-xl relative`}>
+            <div className="apple-glass-elevated rounded-[32px] p-5 sm:p-9 relative">
               
               {/* Header */}
               <div className="border-b pb-4 sm:pb-5 mb-5 border-[#eee9df] dark:border-[#263128]">
@@ -289,11 +280,7 @@ export default function LoginPage({ onLoginSuccess, isDarkMode, onToggleTheme })
                   type="button"
                   onClick={handleGoogleSignIn}
                   disabled={isSigningInGoogle}
-                  className={`w-full py-3 px-4 rounded-xl border flex items-center justify-center gap-3 text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-xs min-h-[48px] ${
-                    isDarkMode 
-                      ? 'border-[#2c382f] bg-[#121614] hover:bg-[#1a201c] text-[#faf8f5]' 
-                      : 'border-[#ded8cc] bg-white hover:bg-[#faf8f5] text-[#242622]'
-                  }`}
+                  className="w-full py-3 px-4 rounded-2xl apple-glass-subtle hover:scale-[1.01] active:scale-[0.98] flex items-center justify-center gap-3 text-xs sm:text-sm font-semibold text-[#1f2421] dark:text-[#faf8f5] transition-all cursor-pointer min-h-[48px]"
                 >
                   {isSigningInGoogle ? (
                     <RefreshCw className="w-4 h-4 animate-spin text-[#2d5a3f]" />

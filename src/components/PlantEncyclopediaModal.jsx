@@ -49,13 +49,13 @@ export default function PlantEncyclopediaModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs font-sans animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-md font-sans animate-in fade-in duration-200">
       <div 
-        className="bg-white dark:bg-[#18201a] border border-[#e8e4dc] dark:border-[#2a342d] rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl text-[#242622] dark:text-[#faf8f5] flex flex-col relative"
+        className="apple-glass-modal rounded-[28px] w-full max-w-4xl max-h-[90vh] overflow-y-auto text-[#1f2421] dark:text-[#faf8f5] flex flex-col relative"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-5 sm:p-6 border-b border-[#eee9df] dark:border-[#263128] flex items-center justify-between sticky top-0 bg-white/95 dark:bg-[#18201a]/95 backdrop-blur-md z-10">
+        <div className="p-5 sm:p-6 border-b border-black/5 dark:border-white/10 flex items-center justify-between sticky top-0 apple-glass-elevated z-10 rounded-t-[28px]">
           <div>
             <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#1a3324] dark:text-[#faf8f5]">
               Plant Species Library & Encyclopedia

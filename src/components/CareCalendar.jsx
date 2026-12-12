@@ -92,9 +92,7 @@ export default function CareCalendar({
     <div className="space-y-6 font-sans">
       
       {/* Calendar Header */}
-      <div className={`p-6 rounded-2xl border ${
-        isDarkMode ? 'border-[#263128] bg-[#161c18]' : 'border-[#e8e4dc] bg-white'
-      } flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs`}>
+      <div className="p-5 sm:p-6 rounded-[26px] apple-glass flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         
         <div>
           <h2 className="text-2xl font-serif font-bold text-[#1a3324] dark:text-[#faf8f5] flex items-center gap-2">
@@ -139,9 +137,7 @@ export default function CareCalendar({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
         {/* Calendar Grid (8 Cols) */}
-        <div className={`lg:col-span-8 p-3 sm:p-6 rounded-2xl border ${
-          isDarkMode ? 'border-[#263128] bg-[#161c18]' : 'border-[#e8e4dc] bg-white'
-        } space-y-3 sm:space-y-4 shadow-xs`}>
+        <div className="lg:col-span-8 p-3 sm:p-6 rounded-[26px] apple-glass space-y-3 sm:space-y-4">
           
           {/* Day of week headers */}
           <div className="grid grid-cols-7 gap-1 text-center text-[11px] sm:text-xs font-medium text-[#736c5f] dark:text-[#9ea39a] pb-2 border-b border-[#eee9df] dark:border-[#232a25]">
@@ -245,9 +241,7 @@ export default function CareCalendar({
         </div>
 
         {/* Selected Day Panel (4 Cols) */}
-        <div className={`lg:col-span-4 p-5 sm:p-6 rounded-2xl border ${
-          isDarkMode ? 'border-[#263128] bg-[#161c18]' : 'border-[#e8e4dc] bg-white'
-        } flex flex-col justify-between shadow-xs`}>
+        <div className="lg:col-span-4 p-5 sm:p-6 rounded-[26px] apple-glass flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between pb-3 border-b border-[#eee9df] dark:border-[#232a25]">
               <div>

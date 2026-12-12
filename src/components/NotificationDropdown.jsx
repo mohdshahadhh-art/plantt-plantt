@@ -54,10 +54,10 @@ export default function NotificationDropdown({
   };
 
   return (
-    <div className="fixed inset-x-3 top-18 sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 max-w-[calc(100vw-1.5rem)] bg-white dark:bg-[#18201a] border border-[#e8e4dc] dark:border-[#2d3a30] rounded-2xl shadow-2xl z-50 overflow-hidden text-[#242622] dark:text-[#faf8f5] font-sans">
+    <div className="fixed inset-x-3 top-18 sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 max-w-[calc(100vw-1.5rem)] apple-glass-modal rounded-[24px] z-50 overflow-hidden text-[#1f2421] dark:text-[#faf8f5] font-sans">
       
       {/* Header */}
-      <div className="p-4 border-b border-[#eee9df] dark:border-[#263128] bg-[#faf8f5] dark:bg-[#141816] flex items-center justify-between">
+      <div className="p-4 border-b border-black/5 dark:border-white/10 apple-glass-subtle flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-full bg-[#2d5a3f]/10 text-[#2d5a3f] dark:text-[#74c69d] flex items-center justify-center">
             <Bell className="w-4 h-4" />

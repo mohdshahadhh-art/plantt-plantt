@@ -43,8 +43,8 @@ export default function StatsOverview({
         </span>
       </div>
 
-      {/* 4 Clean Botanical Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+      {/* 4 Apple Liquid Glass Metric Tiles */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         
         {/* 1. Overdue Attention */}
         <div 
@@ -52,18 +52,18 @@ export default function StatsOverview({
             playGentleTap();
             onFilterByStatus && onFilterByStatus('overdue');
           }}
-          className={`p-3.5 sm:p-5 rounded-2xl border transition-all cursor-pointer relative overflow-hidden group ${
+          className={`p-4 sm:p-5 rounded-[24px] atelier-card-hover transition-all cursor-pointer relative overflow-hidden group ${
             overdueTasks.length > 0
-              ? 'border-[#c2410c] bg-[#fffaf5] dark:bg-[#201712] shadow-sm'
-              : 'border-[#e8e4dc] dark:border-[#263128] bg-white dark:bg-[#161c18] hover:border-[#2d5a3f]'
+              ? 'apple-glass border-[#c2410c]/45 bg-[#fff5ee]/75 dark:bg-[#2a1710]/70'
+              : 'apple-glass'
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#736c5f] dark:text-[#9ea39a]">
+            <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#6e675b] dark:text-[#9ea39a]">
               Needs Attention
             </span>
-            <div className={`p-1.5 sm:p-2 rounded-full ${
-              overdueTasks.length > 0 ? 'bg-[#c2410c]/10 text-[#c2410c]' : 'bg-[#faf8f5] dark:bg-[#1a201c] text-[#736c5f]'
+            <div className={`p-1.5 sm:p-2 rounded-full backdrop-blur-md ${
+              overdueTasks.length > 0 ? 'bg-[#c2410c]/15 text-[#c2410c]' : 'apple-glass-subtle text-[#736c5f] dark:text-[#9ea39a]'
             }`}>
               <AlertTriangle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
@@ -74,11 +74,11 @@ export default function StatsOverview({
               {overdueTasks.length}
             </span>
             <span className="text-[10px] sm:text-xs text-[#736c5f] dark:text-[#9ea39a]">
-              {overdueTasks.length === 1 ? 'overdue' : 'overdue'}
+              overdue
             </span>
           </div>
 
-          <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-xs text-[#878071] dark:text-[#9ea39a] truncate">
+          <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-xs text-[#7d7669] dark:text-[#9ea39a] truncate">
             {overdueTasks.length > 0 ? 'Attention needed' : 'All up to date'}
           </p>
         </div>
@@ -89,13 +89,13 @@ export default function StatsOverview({
             playGentleTap();
             onFilterByStatus && onFilterByStatus('today');
           }}
-          className="p-3.5 sm:p-5 rounded-2xl border border-[#e8e4dc] dark:border-[#263128] bg-white dark:bg-[#161c18] hover:border-[#2d5a3f] transition-all cursor-pointer"
+          className="p-4 sm:p-5 rounded-[24px] apple-glass atelier-card-hover transition-all cursor-pointer"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#736c5f] dark:text-[#9ea39a]">
+            <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#6e675b] dark:text-[#9ea39a]">
               Due Today
             </span>
-            <div className="p-1.5 sm:p-2 rounded-full bg-[#2d5a3f]/10 text-[#2d5a3f] dark:text-[#74c69d]">
+            <div className="p-1.5 sm:p-2 rounded-full bg-[#2d5a3f]/15 text-[#2d5a3f] dark:text-[#74c69d]">
               <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
@@ -109,18 +109,18 @@ export default function StatsOverview({
             </span>
           </div>
 
-          <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-xs text-[#878071] dark:text-[#9ea39a] truncate">
+          <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-xs text-[#7d7669] dark:text-[#9ea39a] truncate">
             {todayTasks.length === 0 ? 'None today' : 'Ready for care'}
           </p>
         </div>
 
         {/* 3. Watering Queue & Quick Water */}
-        <div className="p-3.5 sm:p-5 rounded-2xl border border-[#e8e4dc] dark:border-[#263128] bg-white dark:bg-[#161c18] transition-all flex flex-col justify-between">
+        <div className="p-4 sm:p-5 rounded-[24px] apple-glass atelier-card-hover transition-all flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#736c5f] dark:text-[#9ea39a]">
+            <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#6e675b] dark:text-[#9ea39a]">
               Water Queue
             </span>
-            <div className="p-1.5 sm:p-2 rounded-full bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400">
+            <div className="p-1.5 sm:p-2 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400">
               <Droplets className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
@@ -141,7 +141,7 @@ export default function StatsOverview({
                   e.stopPropagation();
                   onBatchWaterDue();
                 }}
-                className="px-2 sm:px-3 py-1 bg-[#2d5a3f] hover:bg-[#234731] text-[#faf8f5] text-[10px] sm:text-xs font-semibold rounded-full transition-colors flex items-center gap-1 cursor-pointer shrink-0"
+                className="px-2.5 sm:px-3 py-1 apple-btn-primary text-[10px] sm:text-xs font-semibold rounded-full flex items-center gap-1 cursor-pointer shrink-0"
                 title="Water all thirsty plants"
               >
                 <span>Water</span>
@@ -149,18 +149,18 @@ export default function StatsOverview({
             )}
           </div>
 
-          <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-xs text-[#878071] dark:text-[#9ea39a] truncate">
+          <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-xs text-[#7d7669] dark:text-[#9ea39a] truncate">
             {waterDueTasks.length === 0 ? 'Hydrated' : 'Tap to hydrate'}
           </p>
         </div>
 
         {/* 4. Garden Health Progress */}
-        <div className="p-3.5 sm:p-5 rounded-2xl border border-[#e8e4dc] dark:border-[#263128] bg-white dark:bg-[#161c18] transition-all flex flex-col justify-between">
+        <div className="p-4 sm:p-5 rounded-[24px] apple-glass atelier-card-hover transition-all flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#736c5f] dark:text-[#9ea39a]">
+            <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#6e675b] dark:text-[#9ea39a]">
               Garden Health
             </span>
-            <div className="p-1.5 sm:p-2 rounded-full bg-[#2d5a3f]/10 text-[#2d5a3f] dark:text-[#74c69d]">
+            <div className="p-1.5 sm:p-2 rounded-full bg-[#2d5a3f]/15 text-[#2d5a3f] dark:text-[#74c69d]">
               <Sprout className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
@@ -171,16 +171,16 @@ export default function StatsOverview({
               <span className="font-semibold text-[#1a3324] dark:text-[#faf8f5]">{healthyCount}/{plants.length}</span>
             </div>
             
-            {/* Elegant Green Strata Progress Bar */}
-            <div className="w-full bg-[#f0ede6] dark:bg-[#232c25] h-2 sm:h-2.5 rounded-full overflow-hidden">
+            {/* Elegant Specular Progress Bar */}
+            <div className="w-full apple-glass-subtle h-2 sm:h-2.5 rounded-full overflow-hidden">
               <div 
-                className="h-full rounded-full bg-[#2d5a3f] dark:bg-[#74c69d] transition-all duration-500"
+                className="h-full rounded-full bg-gradient-to-r from-[#2d5a3f] to-[#57946f] dark:from-[#447b59] dark:to-[#74c69d] transition-all duration-500"
                 style={{ width: `${(healthyCount / (plants.length || 1)) * 100}%` }}
               ></div>
             </div>
           </div>
 
-          <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-xs text-[#878071] dark:text-[#9ea39a] truncate">
+          <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-xs text-[#7d7669] dark:text-[#9ea39a] truncate">
             {isWinterMode ? 'Winter Dormancy' : 'Active Growth'}
           </p>
         </div>

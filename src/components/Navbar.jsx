@@ -68,41 +68,37 @@ export default function Navbar({
 
   return (
     <>
-      <header className={`sticky top-0 z-40 border-b ${
-        isDarkMode 
-          ? 'border-[#232a25] bg-[#141816]/95 text-[#e8e5dc]' 
-          : 'border-[#e8e4dc] bg-[#faf8f5]/95 text-[#242622]'
-      } backdrop-blur-md transition-colors font-sans`}>
+      <header className="sticky top-2 sm:top-3 z-40 px-2.5 sm:px-6 transition-all font-sans pointer-events-none">
         
-        <div className="max-w-7xl mx-auto px-3 sm:px-8">
-          <div className="flex items-center justify-between h-16 sm:h-18 gap-2 sm:gap-4">
+        <div className="max-w-7xl mx-auto apple-glass-elevated rounded-2xl sm:rounded-[26px] px-3 sm:px-6 pointer-events-auto">
+          <div className="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-4">
             
             {/* Brand Logo & Name */}
             <div 
               className="flex items-center gap-2.5 sm:gap-3 shrink-0 cursor-pointer group select-none" 
               onClick={() => handleTabChange('garden')}
             >
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#2d5a3f] text-[#faf8f5] flex items-center justify-center font-serif text-base sm:text-lg font-bold shadow-xs transition-transform group-hover:scale-105 shrink-0">
+              <div className="w-9 h-9 rounded-full apple-btn-primary flex items-center justify-center font-serif text-base font-bold transition-transform group-hover:scale-105 shrink-0">
                 葉
               </div>
               <div>
-                <span className="font-serif text-xl sm:text-2xl tracking-[0.2em] font-semibold text-[#1a3324] dark:text-[#74c69d] flex items-center gap-1.5 leading-none">
+                <span className="font-serif text-lg sm:text-xl tracking-[0.2em] font-semibold text-[#1a3324] dark:text-[#74c69d] flex items-center gap-1.5 leading-none">
                   C H È N E &nbsp; T
                 </span>
-                <p className="text-[10px] sm:text-[11px] text-[#787265] dark:text-[#9ea39a] mt-0.5 tracking-wider font-normal">
+                <p className="text-[10px] sm:text-[11px] text-[#6d675c] dark:text-[#9ea39a] mt-0.5 tracking-wider font-normal">
                   Botanical Atelier
                 </p>
               </div>
             </div>
 
-            {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-1.5 text-sm font-medium">
+            {/* Apple Segmented Glass Navigation */}
+            <nav className="hidden lg:flex items-center gap-1 p-1 rounded-full apple-glass-subtle text-xs font-medium">
               <button
                 onClick={() => handleTabChange('garden')}
-                className={`px-3.5 py-1.5 rounded-full transition-colors cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${
                   activeTab === 'garden' 
-                    ? 'bg-[#2d5a3f] text-[#faf8f5]' 
-                    : 'text-[#635d51] dark:text-[#9ea39a] hover:text-[#1a3324] dark:hover:text-[#faf8f5]'
+                    ? 'apple-btn-primary font-semibold' 
+                    : 'text-[#5b5549] dark:text-[#a8b3aa] hover:text-[#1a3324] dark:hover:text-[#faf8f5] hover:bg-white/40 dark:hover:bg-white/5'
                 }`}
               >
                 My Plants
@@ -110,16 +106,20 @@ export default function Navbar({
 
               <button
                 onClick={() => handleTabChange('queue')}
-                className={`px-3.5 py-1.5 rounded-full transition-colors cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3.5 py-1.5 rounded-full transition-all cursor-pointer flex items-center gap-1.5 ${
                   activeTab === 'queue' 
-                    ? 'bg-[#2d5a3f] text-[#faf8f5]' 
-                    : 'text-[#635d51] dark:text-[#9ea39a] hover:text-[#1a3324] dark:hover:text-[#faf8f5]'
+                    ? 'apple-btn-primary font-semibold' 
+                    : 'text-[#5b5549] dark:text-[#a8b3aa] hover:text-[#1a3324] dark:hover:text-[#faf8f5] hover:bg-white/40 dark:hover:bg-white/5'
                 }`}
               >
                 <span>Care Tasks</span>
                 {dueTasks.length > 0 && (
-                  <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
-                    overdueCount > 0 ? 'bg-[#c2410c] text-white' : 'bg-[#e2edd8] text-[#1a3324]'
+                  <span className={`px-1.5 py-0.2 rounded-full text-[11px] font-bold ${
+                    overdueCount > 0
+                      ? 'bg-[#c2410c] text-white'
+                      : activeTab === 'queue'
+                        ? 'bg-white/25 text-white'
+                        : 'bg-[#2d5a3f]/15 text-[#1a3324] dark:text-[#8bbfa0]'
                   }`}>
                     {dueTasks.length}
                   </span>
@@ -128,10 +128,10 @@ export default function Navbar({
 
               <button
                 onClick={() => handleTabChange('calendar')}
-                className={`px-3.5 py-1.5 rounded-full transition-colors cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${
                   activeTab === 'calendar' 
-                    ? 'bg-[#2d5a3f] text-[#faf8f5]' 
-                    : 'text-[#635d51] dark:text-[#9ea39a] hover:text-[#1a3324] dark:hover:text-[#faf8f5]'
+                    ? 'apple-btn-primary font-semibold' 
+                    : 'text-[#5b5549] dark:text-[#a8b3aa] hover:text-[#1a3324] dark:hover:text-[#faf8f5] hover:bg-white/40 dark:hover:bg-white/5'
                 }`}
               >
                 Calendar
@@ -142,7 +142,7 @@ export default function Navbar({
                   playGentleTap();
                   onOpenEncyclopediaModal();
                 }}
-                className="px-3.5 py-1.5 rounded-full text-[#635d51] dark:text-[#9ea39a] hover:text-[#1a3324] dark:hover:text-[#faf8f5] transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full text-[#5b5549] dark:text-[#a8b3aa] hover:text-[#1a3324] dark:hover:text-[#faf8f5] hover:bg-white/40 dark:hover:bg-white/5 transition-all cursor-pointer"
               >
                 Plant Library
               </button>
@@ -152,25 +152,21 @@ export default function Navbar({
                   playGentleTap();
                   onOpenHistoryModal();
                 }}
-                className="px-3.5 py-1.5 rounded-full text-[#635d51] dark:text-[#9ea39a] hover:text-[#1a3324] dark:hover:text-[#faf8f5] transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full text-[#5b5549] dark:text-[#a8b3aa] hover:text-[#1a3324] dark:hover:text-[#faf8f5] hover:bg-white/40 dark:hover:bg-white/5 transition-all cursor-pointer"
               >
-                History Log
+                History
               </button>
             </nav>
 
             {/* Desktop Search Input */}
             <div className="flex-1 max-w-xs relative hidden md:block">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9a9488] pointer-events-none" />
+              <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7d776b] dark:text-[#8f9b92] pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search plants, room..."
-                className={`w-full pl-9 pr-3.5 py-2 text-xs rounded-full border ${
-                  isDarkMode 
-                    ? 'bg-[#18201a] border-[#29352c] text-[#e8e5dc] focus:border-[#74c69d]' 
-                    : 'bg-white border-[#ded8cc] text-[#242622] focus:border-[#2d5a3f]'
-                } focus:outline-none transition-colors shadow-xs`}
+                className="w-full pl-9 pr-3.5 py-1.5 text-xs rounded-full apple-glass-subtle text-[#1f2421] dark:text-[#e8ede9] placeholder:text-[#868074] focus:outline-none focus:ring-2 focus:ring-[#2d5a3f]/30 transition-all"
               />
             </div>
 
@@ -179,7 +175,7 @@ export default function Navbar({
               
               {/* Cloud Sync Status Indicator */}
               <div 
-                className="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#ded8cc] dark:border-[#29352c] text-[10px] text-[#635d51] dark:text-[#9ea39a] select-none"
+                className="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full apple-glass-subtle text-[10px] text-[#5b5549] dark:text-[#a8b3aa] select-none"
                 title={cloudSyncStatus === 'synced' ? 'Real-time cloud sync active across all devices' : cloudSyncStatus === 'syncing' ? 'Syncing changes...' : 'Offline local mode'}
               >
                 <span className={`w-2 h-2 rounded-full ${
@@ -188,7 +184,7 @@ export default function Navbar({
                   'bg-zinc-400'
                 }`}></span>
                 <span className="font-medium">
-                  {cloudSyncStatus === 'synced' ? 'Cloud Synced' : cloudSyncStatus === 'syncing' ? 'Syncing...' : 'Local'}
+                  {cloudSyncStatus === 'synced' ? 'Synced' : cloudSyncStatus === 'syncing' ? 'Syncing...' : 'Local'}
                 </span>
               </div>
 
@@ -199,20 +195,20 @@ export default function Navbar({
                     playGentleTap();
                     onOpenSettingsModal();
                   }}
-                  className="flex items-center gap-1.5 p-1 sm:px-2.5 sm:py-1 rounded-full border border-[#ded8cc] dark:border-[#29352c] hover:border-[#2d5a3f] transition-colors cursor-pointer text-xs"
+                  className="flex items-center gap-1.5 p-1 sm:px-2.5 sm:py-1 rounded-full apple-glass-subtle hover:scale-[1.02] transition-all cursor-pointer text-xs"
                   title={`Signed in as ${currentOperator.name} (${currentOperator.email})`}
                 >
                   <img
                     src={currentOperator.picture || '/default-avatar.jpg'}
                     onError={(e) => { e.currentTarget.src = '/default-avatar.jpg'; }}
                     alt={currentOperator.name}
-                    className="w-6 h-6 rounded-full object-cover shrink-0 border border-[#2d5a3f]/20"
+                    className="w-6 h-6 rounded-full object-cover shrink-0 border border-white/60 dark:border-white/20 shadow-xs"
                   />
                   <span className="hidden xl:inline text-[#1a3324] dark:text-[#faf8f5] font-medium max-w-[90px] truncate">
                     {currentOperator.name?.split(' ')[0]}
                   </span>
                   {currentOperator.authProvider === 'google' && (
-                    <span className="hidden xl:inline px-1 py-0.2 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 text-[9px] font-bold rounded-sm">
+                    <span className="hidden xl:inline px-1 py-0.2 bg-blue-500/15 text-blue-700 dark:text-blue-300 text-[9px] font-bold rounded-sm">
                       G
                     </span>
                   )}
@@ -225,12 +221,10 @@ export default function Navbar({
                   playGentleTap();
                   setIsMobileSearchOpen(!isMobileSearchOpen);
                 }}
-                className={`p-2 rounded-full border transition-colors cursor-pointer md:hidden ${
+                className={`p-2 rounded-full transition-all cursor-pointer md:hidden ${
                   isMobileSearchOpen
-                    ? 'border-[#2d5a3f] bg-[#2d5a3f] text-white'
-                    : isDarkMode 
-                      ? 'border-[#29352c] bg-[#18201a] text-[#c2ccbf]' 
-                      : 'border-[#ded8cc] bg-white text-[#525a4f]'
+                    ? 'apple-btn-primary'
+                    : 'apple-glass-subtle text-[#525a4f] dark:text-[#c2ccbf]'
                 }`}
                 title="Search plants"
               >
@@ -243,26 +237,22 @@ export default function Navbar({
                   playGentleTap();
                   onToggleTheme();
                 }}
-                className={`p-2 rounded-full border transition-colors cursor-pointer ${
-                  isDarkMode 
-                    ? 'border-[#29352c] bg-[#18201a] text-[#c2ccbf] hover:border-[#447b59]' 
-                    : 'border-[#ded8cc] bg-white text-[#525a4f] hover:border-[#2d5a3f]'
-                }`}
+                className="p-2 rounded-full apple-glass-subtle text-[#525a4f] dark:text-[#c2ccbf] hover:scale-105 active:scale-95 transition-all cursor-pointer"
                 title="Toggle Light / Dark mode"
               >
                 {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
 
-              {/* Sound Toggle (hidden on very small screens, accessible via settings) */}
+              {/* Sound Toggle */}
               <button
                 onClick={() => {
                   onToggleSound();
                   playWaterSound();
                 }}
-                className={`p-2 rounded-full border transition-colors cursor-pointer hidden sm:block ${
+                className={`p-2 rounded-full transition-all cursor-pointer hidden sm:block ${
                   soundEnabled 
-                    ? 'border-[#2d5a3f] bg-[#2d5a3f]/10 text-[#2d5a3f] dark:text-[#74c69d]' 
-                    : 'border-[#ded8cc] dark:border-[#29352c] text-[#9a9488]'
+                    ? 'bg-[#2d5a3f]/15 border border-[#2d5a3f]/30 text-[#2d5a3f] dark:text-[#74c69d]' 
+                    : 'apple-glass-subtle text-[#8c867a]'
                 }`}
                 title={soundEnabled ? 'Mute gentle water sounds' : 'Enable gentle water sounds'}
               >
@@ -276,12 +266,12 @@ export default function Navbar({
                     playGentleTap();
                     setShowNotifications(!showNotifications);
                   }}
-                  className={`p-2 rounded-full border relative transition-all cursor-pointer ${
+                  className={`p-2 rounded-full relative transition-all cursor-pointer ${
                     showNotifications 
-                      ? 'border-[#2d5a3f] bg-[#2d5a3f] text-white' 
+                      ? 'apple-btn-primary' 
                       : dueTasks.length > 0 
-                        ? 'border-[#2d5a3f] bg-[#2d5a3f]/10 text-[#2d5a3f] dark:text-[#74c69d]' 
-                        : 'border-[#ded8cc] dark:border-[#29352c] text-[#635d51] dark:text-[#9ea39a]'
+                        ? 'bg-[#2d5a3f]/15 border border-[#2d5a3f]/30 text-[#2d5a3f] dark:text-[#74c69d]' 
+                        : 'apple-glass-subtle text-[#5b5549] dark:text-[#a8b3aa]'
                   }`}
                   title="Plant Care Notifications"
                 >
@@ -315,7 +305,7 @@ export default function Navbar({
                   playWaterSound();
                   onOpenAddModal();
                 }}
-                className="flex items-center gap-1.5 px-3 sm:px-4 py-2 bg-[#2d5a3f] hover:bg-[#234731] text-[#faf8f5] text-xs font-semibold rounded-full shadow-xs transition-all cursor-pointer"
+                className="flex items-center gap-1.5 px-3 sm:px-4 py-2 apple-btn-primary text-xs font-semibold rounded-full cursor-pointer"
                 title="Add new plant"
               >
                 <Plus className="w-4 h-4" />
@@ -328,7 +318,7 @@ export default function Navbar({
                   playGentleTap();
                   onOpenSettingsModal();
                 }}
-                className="p-2 rounded-full border border-[#ded8cc] dark:border-[#29352c] text-[#635d51] dark:text-[#9ea39a] hover:text-[#1a3324] dark:hover:text-[#faf8f5] transition-colors cursor-pointer hidden sm:block"
+                className="p-2 rounded-full apple-glass-subtle text-[#5b5549] dark:text-[#a8b3aa] hover:text-[#1a3324] dark:hover:text-[#faf8f5] hover:scale-105 transition-all cursor-pointer hidden sm:block"
                 title="Settings & Preferences"
               >
                 <Settings className="w-4 h-4" />
@@ -341,7 +331,7 @@ export default function Navbar({
                     playGentleTap();
                     onLogout();
                   }}
-                  className="p-2 rounded-full text-[#878071] hover:text-[#c2410c] transition-colors cursor-pointer hidden md:block"
+                  className="p-2 rounded-full apple-glass-subtle text-[#878071] hover:text-[#c2410c] hover:scale-105 transition-all cursor-pointer hidden md:block"
                   title="Sign out"
                 >
                   <LogOut className="w-4 h-4" />
@@ -354,20 +344,16 @@ export default function Navbar({
 
           {/* Mobile Collapsible Search Row */}
           {isMobileSearchOpen && (
-            <div className="md:hidden pb-3 pt-1 border-t border-[#eee9df] dark:border-[#222a24] animate-in slide-in-from-top-2 duration-150">
+            <div className="md:hidden pb-3 pt-2 border-t border-white/40 dark:border-white/10 animate-in slide-in-from-top-2 duration-150">
               <div className="relative">
-                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9a9488] pointer-events-none" />
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#868074] pointer-events-none" />
                 <input
                   type="text"
                   autoFocus
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search plants by name, species, or room..."
-                  className={`w-full pl-9 pr-8 py-2 text-base rounded-xl border ${
-                    isDarkMode 
-                      ? 'bg-[#18201a] border-[#29352c] text-[#e8e5dc] focus:border-[#74c69d]' 
-                      : 'bg-white border-[#ded8cc] text-[#242622] focus:border-[#2d5a3f]'
-                  } focus:outline-none transition-colors shadow-xs`}
+                  className="w-full pl-9 pr-8 py-2 text-base rounded-2xl apple-glass-subtle text-[#1f2421] dark:text-[#e8ede9] focus:outline-none focus:ring-2 focus:ring-[#2d5a3f]/30 transition-all"
                 />
                 {searchQuery && (
                   <button
@@ -384,25 +370,21 @@ export default function Navbar({
         </div>
       </header>
 
-      {/* Mobile iOS & Android Bottom Navigation Dock */}
+      {/* Mobile iOS Liquid Glass Floating Dock */}
       <nav 
         aria-label="Mobile Navigation" 
-        className={`lg:hidden fixed bottom-0 inset-x-0 z-40 border-t ${
-          isDarkMode 
-            ? 'border-[#232a25] bg-[#141816]/95 text-[#e8e5dc]' 
-            : 'border-[#e8e4dc] bg-[#faf8f5]/95 text-[#242622]'
-        } backdrop-blur-lg bottom-nav-safe flex items-center justify-around py-1.5 px-2 select-none`}
+        className="lg:hidden fixed bottom-3 inset-x-3 z-40 apple-glass-elevated rounded-[28px] bottom-nav-safe flex items-center justify-around py-1.5 px-2 select-none"
       >
         {/* Tab 1: Plants */}
         <button
           onClick={() => handleTabChange('garden')}
-          className={`flex flex-col items-center justify-center flex-1 py-1 rounded-xl transition-all cursor-pointer min-h-[44px] ${
+          className={`flex flex-col items-center justify-center flex-1 py-1 rounded-2xl transition-all active:scale-95 cursor-pointer min-h-[44px] ${
             activeTab === 'garden' 
               ? 'text-[#2d5a3f] dark:text-[#74c69d] font-semibold' 
-              : 'text-[#736c5f] dark:text-[#9ea39a] hover:text-[#1a3324]'
+              : 'text-[#6c665a] dark:text-[#9ea39a] hover:text-[#1a3324]'
           }`}
         >
-          <div className={`p-1 rounded-full ${activeTab === 'garden' ? 'bg-[#2d5a3f]/10 dark:bg-[#74c69d]/15' : ''}`}>
+          <div className={`px-3 py-1 rounded-full transition-colors ${activeTab === 'garden' ? 'bg-[#2d5a3f]/15 dark:bg-[#74c69d]/20' : ''}`}>
             <Sprout className="w-5 h-5" />
           </div>
           <span className="text-[10px] mt-0.5">Plants</span>
@@ -411,16 +393,16 @@ export default function Navbar({
         {/* Tab 2: Care Tasks with Badge */}
         <button
           onClick={() => handleTabChange('queue')}
-          className={`flex flex-col items-center justify-center flex-1 py-1 rounded-xl transition-all cursor-pointer relative min-h-[44px] ${
+          className={`flex flex-col items-center justify-center flex-1 py-1 rounded-2xl transition-all active:scale-95 cursor-pointer relative min-h-[44px] ${
             activeTab === 'queue' 
               ? 'text-[#2d5a3f] dark:text-[#74c69d] font-semibold' 
-              : 'text-[#736c5f] dark:text-[#9ea39a] hover:text-[#1a3324]'
+              : 'text-[#6c665a] dark:text-[#9ea39a] hover:text-[#1a3324]'
           }`}
         >
-          <div className={`p-1 rounded-full relative ${activeTab === 'queue' ? 'bg-[#2d5a3f]/10 dark:bg-[#74c69d]/15' : ''}`}>
+          <div className={`px-3 py-1 rounded-full relative transition-colors ${activeTab === 'queue' ? 'bg-[#2d5a3f]/15 dark:bg-[#74c69d]/20' : ''}`}>
             <CheckCheck className="w-5 h-5" />
             {dueTasks.length > 0 && (
-              <span className={`absolute -top-1 -right-2 px-1.5 py-0.2 rounded-full text-[9px] font-bold text-white ${
+              <span className={`absolute -top-0.5 right-0.5 px-1.5 py-0.2 rounded-full text-[9px] font-bold text-white shadow-xs ${
                 overdueCount > 0 ? 'bg-[#c2410c]' : 'bg-[#2d5a3f]'
               }`}>
                 {dueTasks.length}
@@ -433,13 +415,13 @@ export default function Navbar({
         {/* Tab 3: Calendar */}
         <button
           onClick={() => handleTabChange('calendar')}
-          className={`flex flex-col items-center justify-center flex-1 py-1 rounded-xl transition-all cursor-pointer min-h-[44px] ${
+          className={`flex flex-col items-center justify-center flex-1 py-1 rounded-2xl transition-all active:scale-95 cursor-pointer min-h-[44px] ${
             activeTab === 'calendar' 
               ? 'text-[#2d5a3f] dark:text-[#74c69d] font-semibold' 
-              : 'text-[#736c5f] dark:text-[#9ea39a] hover:text-[#1a3324]'
+              : 'text-[#6c665a] dark:text-[#9ea39a] hover:text-[#1a3324]'
           }`}
         >
-          <div className={`p-1 rounded-full ${activeTab === 'calendar' ? 'bg-[#2d5a3f]/10 dark:bg-[#74c69d]/15' : ''}`}>
+          <div className={`px-3 py-1 rounded-full transition-colors ${activeTab === 'calendar' ? 'bg-[#2d5a3f]/15 dark:bg-[#74c69d]/20' : ''}`}>
             <CalendarIcon className="w-5 h-5" />
           </div>
           <span className="text-[10px] mt-0.5">Calendar</span>
@@ -451,9 +433,9 @@ export default function Navbar({
             playGentleTap();
             onOpenEncyclopediaModal();
           }}
-          className="flex flex-col items-center justify-center flex-1 py-1 rounded-xl transition-all cursor-pointer text-[#736c5f] dark:text-[#9ea39a] hover:text-[#1a3324] min-h-[44px]"
+          className="flex flex-col items-center justify-center flex-1 py-1 rounded-2xl transition-all active:scale-95 cursor-pointer text-[#6c665a] dark:text-[#9ea39a] hover:text-[#1a3324] min-h-[44px]"
         >
-          <div className="p-1 rounded-full">
+          <div className="px-3 py-1 rounded-full">
             <BookOpen className="w-5 h-5" />
           </div>
           <span className="text-[10px] mt-0.5">Library</span>
@@ -465,9 +447,9 @@ export default function Navbar({
             playGentleTap();
             onOpenSettingsModal();
           }}
-          className="flex flex-col items-center justify-center flex-1 py-1 rounded-xl transition-all cursor-pointer text-[#736c5f] dark:text-[#9ea39a] hover:text-[#1a3324] min-h-[44px]"
+          className="flex flex-col items-center justify-center flex-1 py-1 rounded-2xl transition-all active:scale-95 cursor-pointer text-[#6c665a] dark:text-[#9ea39a] hover:text-[#1a3324] min-h-[44px]"
         >
-          <div className="p-1 rounded-full">
+          <div className="px-3 py-1 rounded-full">
             <Settings className="w-5 h-5" />
           </div>
           <span className="text-[10px] mt-0.5">Settings</span>

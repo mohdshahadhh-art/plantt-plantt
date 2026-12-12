@@ -61,12 +61,12 @@ export default function PlantCard({
   const hasDueToday = activityStatuses.some(a => a.status === 'due-today');
 
   return (
-    <div className={`relative border rounded-2xl transition-all duration-300 flex flex-col justify-between group font-sans atelier-card atelier-card-hover overflow-hidden ${
-      hasOverdue 
-        ? 'border-[#c2410c] bg-white dark:bg-[#1a1f1b]' 
-        : hasDueToday 
-          ? 'border-[#2d5a3f] bg-white dark:bg-[#1a1f1b]'
-          : 'border-[#e8e4dc] dark:border-[#263128] bg-white dark:bg-[#18201a]'
+    <div className={`relative rounded-[26px] transition-all duration-300 flex flex-col justify-between group font-sans apple-glass atelier-card-hover overflow-hidden ${
+      hasOverdue
+        ? 'ring-1 ring-[#c2410c]/45'
+        : hasDueToday
+          ? 'ring-1 ring-[#2d5a3f]/35'
+          : ''
     }`}>
       
       {/* Top Plant Photo with Overlays */}
@@ -121,7 +121,7 @@ export default function PlantCard({
           {/* Context Menu Dropdown */}
           {menuOpen && (
             <div 
-              className="absolute right-0 top-9 w-40 bg-white dark:bg-[#1c241e] border border-[#e8e4dc] dark:border-[#2d3a30] rounded-xl shadow-xl py-1 text-xs text-[#242622] dark:text-[#faf8f5] z-30"
+              className="absolute right-0 top-9 w-40 apple-glass-elevated rounded-2xl py-1.5 text-xs text-[#1f2421] dark:text-[#faf8f5] z-30"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -188,12 +188,12 @@ export default function PlantCard({
             return (
               <div 
                 key={item.activity}
-                className={`p-2.5 rounded-xl border flex items-center justify-between transition-colors ${
+                className={`p-2.5 rounded-2xl flex items-center justify-between transition-all ${
                   isOverdue
-                    ? 'border-[#c2410c]/30 bg-[#fff8f5] dark:bg-[#231812]'
+                    ? 'border border-[#c2410c]/30 bg-[#fff5ee]/75 dark:bg-[#2a1812]/70'
                     : isDueToday
-                      ? 'border-[#2d5a3f]/30 bg-[#f4f8f5] dark:bg-[#18241b]'
-                      : 'border-[#eee9df] dark:border-[#242e27] bg-[#faf8f5] dark:bg-[#141816]'
+                      ? 'border border-[#2d5a3f]/25 bg-[#eef7f1]/75 dark:bg-[#18281d]/70'
+                      : 'apple-glass-subtle'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -237,15 +237,15 @@ export default function PlantCard({
 
         {/* Primary Water Action Button */}
         {waterStatus && (
-          <div className="pt-2 border-t border-[#eee9df] dark:border-[#232c25]">
+          <div className="pt-2 border-t border-black/5 dark:border-white/10">
             <button
               onClick={() => onCompleteTask(plant.id, 'water')}
-              className={`w-full py-2.5 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs ${
+              className={`w-full py-2.5 px-4 rounded-2xl text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                 waterStatus.status === 'overdue'
-                  ? 'bg-[#c2410c] text-white hover:bg-[#9a3412]'
+                  ? 'bg-gradient-to-b from-[#d14912] to-[#ad390a] text-white shadow-md hover:brightness-105 active:scale-[0.98]'
                   : waterStatus.status === 'due-today'
-                    ? 'bg-[#2d5a3f] text-[#faf8f5] hover:bg-[#234731]'
-                    : 'bg-[#faf8f5] dark:bg-[#161c18] border border-[#ded8cc] dark:border-[#2a342d] hover:border-[#2d5a3f] text-[#2d5a3f] dark:text-[#faf8f5]'
+                    ? 'apple-btn-primary'
+                    : 'apple-glass-subtle text-[#2d5a3f] dark:text-[#e8ede9] hover:scale-[1.01] active:scale-[0.98]'
               }`}
             >
               <Droplets className="w-4 h-4" />

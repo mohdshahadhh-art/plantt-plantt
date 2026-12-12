@@ -56,15 +56,13 @@ export default function CareQueue({
     <div className="space-y-6 font-sans">
       
       {/* Queue Header & Filters */}
-      <div className={`p-6 rounded-2xl border ${
-        isDarkMode ? 'border-[#263128] bg-[#161c18]' : 'border-[#e8e4dc] bg-white'
-      } flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs`}>
+      <div className="p-5 sm:p-6 rounded-[26px] apple-glass flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         
         <div>
           <h2 className="text-2xl font-serif font-bold text-[#1a3324] dark:text-[#faf8f5]">
             Plant Care Checklist
           </h2>
-          <p className="text-xs text-[#736c5f] dark:text-[#9ea39a] mt-1">
+          <p className="text-xs text-[#6e675b] dark:text-[#9ea39a] mt-1">
             Timely watering, feeding, and pruning actions for your indoor plants
           </p>
         </div>
@@ -77,7 +75,7 @@ export default function CareQueue({
                 playWaterSound();
                 onBatchCompleteAllDue();
               }}
-              className="flex items-center gap-1.5 px-4 py-2 bg-[#2d5a3f] hover:bg-[#234731] text-[#faf8f5] text-xs font-semibold rounded-full shadow-xs transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2 apple-btn-primary text-xs font-semibold rounded-full cursor-pointer"
             >
               <CheckCheck className="w-4 h-4" />
               <span>Complete All Due ({totalActionable})</span>
@@ -85,7 +83,7 @@ export default function CareQueue({
           )}
 
           {/* Activity Filter pills */}
-          <div className="flex items-center gap-1 bg-[#faf8f5] dark:bg-[#121614] p-1 rounded-full border border-[#ded8cc] dark:border-[#2a342d] text-xs">
+          <div className="flex items-center gap-1 apple-glass-subtle p-1 rounded-full text-xs">
             <button
               onClick={() => {
                 playGentleTap();
@@ -228,12 +226,12 @@ export default function CareQueue({
     return (
       <div
         key={taskId}
-        className={`p-4 rounded-2xl border transition-all flex items-center justify-between gap-3.5 relative ${
+        className={`p-4 rounded-[22px] transition-all flex items-center justify-between gap-3.5 relative ${
           isUrgent
-            ? 'border-[#c2410c]/30 bg-[#fff9f5] dark:bg-[#201712]'
+            ? 'apple-glass border-[#c2410c]/35 bg-[#fff5ee]/75 dark:bg-[#2a1710]/70'
             : isFuture
-              ? 'border-[#eee9df] dark:border-[#263128] bg-[#faf8f5]/60 dark:bg-[#121614]'
-              : 'border-[#e8e4dc] dark:border-[#263128] bg-white dark:bg-[#161c18] hover:border-[#2d5a3f]'
+              ? 'apple-glass-subtle opacity-90'
+              : 'apple-glass atelier-card-hover'
         }`}
       >
         <div 

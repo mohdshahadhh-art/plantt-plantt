@@ -25,11 +25,11 @@ export default function IOSInstallPrompt({ isDarkMode }) {
   if (!showPrompt) return null;
 
   return (
-    <div className="fixed bottom-20 sm:bottom-6 inset-x-3 sm:inset-x-auto sm:right-6 sm:max-w-md z-50 animate-in slide-in-from-bottom-4 duration-300 font-sans">
-      <div className={`p-4 rounded-2xl border shadow-2xl backdrop-blur-md relative ${
+    <div className="fixed bottom-24 sm:bottom-6 inset-x-3 sm:inset-x-auto sm:right-6 sm:max-w-md z-50 animate-in slide-in-from-bottom-4 duration-300 font-sans">
+      <div className={`p-4 rounded-[24px] apple-glass-modal relative ${
         isDarkMode 
-          ? 'bg-[#18201a]/95 border-[#2c382f] text-[#faf8f5]' 
-          : 'bg-white/95 border-[#2d5a3f]/30 text-[#242622]'
+          ? 'text-[#faf8f5]' 
+          : 'text-[#1f2421]'
       }`}>
         <button
           onClick={handleDismiss}

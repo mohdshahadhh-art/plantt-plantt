@@ -57,11 +57,11 @@ export default function App() {
   useEffect(() => {
     if (isDarkMode) {
       document.documentElement.classList.add('dark');
-      document.body.className = 'bg-[#141816] text-[#e8e5dc] antialiased selection:bg-[#2d5a3f] selection:text-[#faf8f5] transition-colors duration-300';
+      document.body.className = 'apple-canvas-bg text-[#e8ede9] antialiased selection:bg-[#2d5a3f] selection:text-[#faf8f5] transition-colors duration-300';
       localStorage.setItem('cyber_theme_mode', 'dark');
     } else {
       document.documentElement.classList.remove('dark');
-      document.body.className = 'bg-[#faf8f5] text-[#242622] antialiased selection:bg-[#2d5a3f] selection:text-[#faf8f5] transition-colors duration-300';
+      document.body.className = 'apple-canvas-bg text-[#1f2421] antialiased selection:bg-[#2d5a3f] selection:text-[#faf8f5] transition-colors duration-300';
       localStorage.setItem('cyber_theme_mode', 'light');
     }
   }, [isDarkMode]);
@@ -506,8 +506,8 @@ export default function App() {
   const urgentCount = gardenTasks.filter(t => t.status === 'overdue' || t.status === 'due-today').length;
 
   return (
-    <div className={`min-h-screen ${
-      isDarkMode ? 'bg-[#141816] text-[#e8e5dc]' : 'bg-[#faf8f5] text-[#242622]'
+    <div className={`min-h-screen apple-canvas-bg ${
+      isDarkMode ? 'text-[#e8ede9]' : 'text-[#1f2421]'
     } flex flex-col font-sans selection:bg-[#2d5a3f] selection:text-[#faf8f5] transition-colors duration-300 relative`}>
       
       {/* Navigation Header */}
@@ -638,20 +638,18 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className={`border-t ${
-        isDarkMode ? 'border-[#232a25] bg-[#101412] text-[#8ea394]' : 'border-[#e8e4dc] bg-[#f4f1ec] text-[#635d51]'
-      } py-6 text-xs font-sans`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <footer className="mt-6 pb-24 lg:pb-8 px-3 sm:px-8 text-xs font-sans">
+        <div className="max-w-7xl mx-auto apple-glass-subtle rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#2d5a3f]"></span>
+            <span className="w-2 h-2 rounded-full bg-[#2d5a3f] dark:bg-[#74c69d] shadow-xs"></span>
             <span className="font-serif font-bold text-sm text-[#1a3324] dark:text-[#faf8f5]">C H È N E &nbsp; T</span>
             <span className="text-[#a49f94]">|</span>
-            <span>Plant Care Atelier & Living Collection</span>
+            <span className="text-[#635d51] dark:text-[#9ea39a]">Plant Care Atelier & Living Collection</span>
           </div>
 
-          <div className="text-[#787265] dark:text-[#9ea39a]">
-            Signed in as <strong>{operator.name}</strong>
+          <div className="text-[#6e685c] dark:text-[#9ea39a]">
+            Signed in as <strong className="text-[#1a3324] dark:text-[#faf8f5]">{operator.name}</strong>
           </div>
 
         </div>

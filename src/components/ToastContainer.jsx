@@ -15,10 +15,10 @@ export default function ToastContainer({ toasts, onDismiss, onAction }) {
           <div
             key={toast.id}
             role="status"
-            className={`pointer-events-auto flex items-start gap-3.5 p-4 rounded-2xl border shadow-xl backdrop-blur-md transition-all duration-300 animate-in slide-in-from-bottom-5 ${
+            className={`pointer-events-auto flex items-start gap-3.5 p-4 rounded-[22px] apple-glass-elevated transition-all duration-300 animate-in slide-in-from-bottom-5 ${
               isWarning
-                ? 'bg-[#fffaf5] text-[#242622] border-[#c2410c]/30 shadow-[#c2410c]/5'
-                : 'bg-white dark:bg-[#1a221c] text-[#242622] dark:text-[#faf8f5] border-[#2d5a3f]/30 shadow-[#2d5a3f]/10'
+                ? 'ring-1 ring-[#c2410c]/40 bg-[#fff5ee]/85 dark:bg-[#2a1710]/85 text-[#1f2421] dark:text-[#faf8f5]'
+                : 'text-[#1f2421] dark:text-[#faf8f5]'
             }`}
           >
             <div className={`p-2 rounded-full shrink-0 ${

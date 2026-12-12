@@ -3,7 +3,7 @@
 @layer base {
   :root {
     --font-serif: 'Cormorant Garamond', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
     --font-japanese: 'Noto Serif JP', serif;
   }
 
@@ -12,8 +12,8 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #faf8f5;
-    color: #242622;
+    background-color: #f3f1eb;
+    color: #1f2421;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
@@ -28,7 +28,7 @@
   h1, h2, h3, .font-serif {
     font-family: var(--font-serif);
   }
-  
+
   .font-sans {
     font-family: var(--font-sans);
   }
@@ -45,17 +45,144 @@
   letter-spacing: 0.3em;
 }
 
-/* Warm Gallery Paper Background */
+/* =========================================================
+   APPLE LIQUID GLASS ATMOSPHERIC CANVAS & MATERIALS
+   ========================================================= */
+
+.apple-canvas-bg {
+  background-color: #f3f1eb;
+  background-image:
+    radial-gradient(at 12% 8%, rgba(116, 178, 138, 0.22) 0px, transparent 48%),
+    radial-gradient(at 88% 12%, rgba(162, 206, 218, 0.22) 0px, transparent 45%),
+    radial-gradient(at 78% 72%, rgba(227, 205, 168, 0.24) 0px, transparent 52%),
+    radial-gradient(at 18% 85%, rgba(124, 176, 144, 0.16) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+.dark .apple-canvas-bg {
+  background-color: #0b110d;
+  background-image:
+    radial-gradient(at 14% 10%, rgba(45, 118, 76, 0.24) 0px, transparent 50%),
+    radial-gradient(at 86% 18%, rgba(36, 94, 114, 0.18) 0px, transparent 48%),
+    radial-gradient(at 75% 80%, rgba(62, 112, 74, 0.16) 0px, transparent 54%),
+    radial-gradient(at 18% 88%, rgba(28, 74, 52, 0.18) 0px, transparent 48%);
+  background-attachment: fixed;
+}
+
+/* Primary Frosted Liquid Glass Card */
+.apple-glass {
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+    0 8px 32px -6px rgba(24, 38, 29, 0.07),
+    0 2px 6px -1px rgba(24, 38, 29, 0.03);
+}
+
+.dark .apple-glass {
+  background: rgba(22, 31, 25, 0.62);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 12px 36px -8px rgba(0, 0, 0, 0.45),
+    0 2px 8px -1px rgba(0, 0, 0, 0.25);
+}
+
+/* Elevated Floating Dock / Header / Dropdown Glass */
+.apple-glass-elevated {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(36px) saturate(195%);
+  backdrop-filter: blur(36px) saturate(195%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+    0 14px 40px -10px rgba(20, 34, 25, 0.11),
+    0 3px 10px -2px rgba(20, 34, 25, 0.05);
+}
+
+.dark .apple-glass-elevated {
+  background: rgba(18, 26, 21, 0.74);
+  -webkit-backdrop-filter: blur(36px) saturate(195%);
+  backdrop-filter: blur(36px) saturate(195%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    0 18px 44px -10px rgba(0, 0, 0, 0.6),
+    0 4px 12px -2px rgba(0, 0, 0, 0.35);
+}
+
+/* Subtle Inner Glass Tiles, Pills & Inputs */
+.apple-glass-subtle {
+  background: rgba(255, 255, 255, 0.48);
+  -webkit-backdrop-filter: blur(14px) saturate(155%);
+  backdrop-filter: blur(14px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.65);
+}
+
+.dark .apple-glass-subtle {
+  background: rgba(255, 255, 255, 0.045);
+  -webkit-backdrop-filter: blur(14px) saturate(155%);
+  backdrop-filter: blur(14px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Modal / Sheet Liquid Glass */
+.apple-glass-modal {
+  background: rgba(253, 252, 250, 0.86);
+  -webkit-backdrop-filter: blur(42px) saturate(190%);
+  backdrop-filter: blur(42px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+    0 28px 70px -15px rgba(15, 28, 20, 0.22),
+    0 10px 24px -8px rgba(15, 28, 20, 0.1);
+}
+
+.dark .apple-glass-modal {
+  background: rgba(20, 28, 23, 0.86);
+  -webkit-backdrop-filter: blur(42px) saturate(190%);
+  backdrop-filter: blur(42px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    0 32px 80px -15px rgba(0, 0, 0, 0.72);
+}
+
+/* Apple Botanical Emerald Specular Button */
+.apple-btn-primary {
+  background: linear-gradient(180deg, #346848 0%, #264f36 100%);
+  color: #faf8f5;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    0 6px 18px -4px rgba(45, 90, 63, 0.38);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apple-btn-primary:hover {
+  background: linear-gradient(180deg, #39724f 0%, #2a573b 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
+    0 10px 24px -4px rgba(45, 90, 63, 0.45);
+}
+
+.apple-btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* Warm Gallery Paper Background (kept for backward compatibility) */
 .atelier-paper {
-  background-color: #faf8f5;
-  background-image: radial-gradient(rgba(45, 90, 63, 0.04) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-color: #f3f1eb;
 }
 
 .dark .atelier-paper {
-  background-color: #141816;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-color: #0b110d;
 }
 
 /* Subtle Architectural Guidelines */
@@ -80,17 +207,34 @@
 .strata-bar-4 { background-color: #659d79; }
 .strata-bar-5 { background-color: #8bbfa0; }
 
-/* Subtle Gallery Box Shadow */
+/* Apple Spring Card Hover */
 .atelier-card {
-  box-shadow: 0 4px 24px -2px rgba(45, 60, 50, 0.04);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.78),
+    0 8px 30px -6px rgba(24, 38, 29, 0.06);
+}
+
+.dark .atelier-card {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 10px 32px -6px rgba(0, 0, 0, 0.4);
 }
 
 .atelier-card-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
 }
+
 .atelier-card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 32px -4px rgba(45, 60, 50, 0.08);
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 20px 44px -10px rgba(24, 42, 30, 0.12);
+}
+
+.dark .atelier-card-hover:hover {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    0 22px 48px -10px rgba(0, 0, 0, 0.65);
 }
 
 /* Custom Soft Scrollbars */

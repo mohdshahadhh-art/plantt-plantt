@@ -59,14 +59,12 @@ export default function PlantGrid({
   return (
     <div className="space-y-6 font-sans">
       
-      {/* Filter and Category Bar */}
-      <div className={`p-4 rounded-2xl border ${
-        isDarkMode ? 'border-[#263128] bg-[#161c18]' : 'border-[#e8e4dc] bg-white'
-      } flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 shadow-xs`}>
+      {/* Apple Liquid Glass Filter Bar */}
+      <div className="p-3.5 sm:p-4 rounded-[24px] apple-glass flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         
         {/* Room Filter Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto text-xs pb-1 md:pb-0">
-          <span className="text-[#736c5f] dark:text-[#9ea39a] font-medium shrink-0 mr-1 flex items-center gap-1">
+          <span className="text-[#6e675b] dark:text-[#9ea39a] font-medium shrink-0 mr-1 flex items-center gap-1">
             <MapPin className="w-3.5 h-3.5" /> Room:
           </span>
           
@@ -75,10 +73,10 @@ export default function PlantGrid({
               playGentleTap();
               setSelectedRoom('all');
             }}
-            className={`px-3 py-1.5 rounded-full font-medium shrink-0 transition-colors cursor-pointer border ${
+            className={`px-3.5 py-1.5 rounded-full font-medium shrink-0 transition-all cursor-pointer ${
               selectedRoom === 'all'
-                ? 'bg-[#2d5a3f] text-[#faf8f5] border-[#2d5a3f]'
-                : 'border-[#ded8cc] dark:border-[#2a342d] text-[#635d51] dark:text-[#9ea39a] hover:border-[#2d5a3f]'
+                ? 'apple-btn-primary'
+                : 'apple-glass-subtle text-[#5b5549] dark:text-[#a8b3aa] hover:scale-[1.02]'
             }`}
           >
             All Plants ({plants.length})
@@ -93,10 +91,10 @@ export default function PlantGrid({
                   playGentleTap();
                   setSelectedRoom(room);
                 }}
-                className={`px-3 py-1.5 rounded-full font-medium shrink-0 transition-colors cursor-pointer border ${
+                className={`px-3.5 py-1.5 rounded-full font-medium shrink-0 transition-all cursor-pointer ${
                   selectedRoom === room
-                    ? 'bg-[#2d5a3f] text-[#faf8f5] border-[#2d5a3f]'
-                    : 'border-[#ded8cc] dark:border-[#2a342d] text-[#635d51] dark:text-[#9ea39a] hover:border-[#2d5a3f]'
+                    ? 'apple-btn-primary'
+                    : 'apple-glass-subtle text-[#5b5549] dark:text-[#a8b3aa] hover:scale-[1.02]'
                 }`}
               >
                 {room} ({count})
@@ -113,11 +111,7 @@ export default function PlantGrid({
               playGentleTap();
               setSelectedHealth(e.target.value);
             }}
-            className={`rounded-xl border px-3 py-1.5 text-xs ${
-              isDarkMode 
-                ? 'bg-[#18201a] border-[#29352c] text-[#e8e5dc] focus:border-[#74c69d]' 
-                : 'bg-[#faf8f5] border-[#ded8cc] text-[#242622] focus:border-[#2d5a3f]'
-            } focus:outline-none cursor-pointer shadow-xs`}
+            className="rounded-full apple-glass-subtle px-3.5 py-1.5 text-xs text-[#1f2421] dark:text-[#e8ede9] focus:outline-none focus:ring-2 focus:ring-[#2d5a3f]/30 cursor-pointer"
           >
             <option value="all">Health: All Statuses</option>
             <option value="Thriving">Thriving (Vigorous)</option>

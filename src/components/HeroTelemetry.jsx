@@ -24,12 +24,11 @@ export default function HeroTelemetry({
   return (
     <section className="mb-10 font-sans">
       
-      {/* Outer Card with Art Monograph Aesthetic */}
-      <div className={`relative border ${
-        isDarkMode ? 'border-[#263129] bg-[#161c18]' : 'border-[#e4ded2] bg-[#ffffff]'
-      } rounded-3xl p-5 sm:p-10 shadow-lg relative overflow-hidden transition-colors`}>
+      {/* Outer Card with Apple Liquid Glass + Art Monograph Aesthetic */}
+      <div className="relative apple-glass rounded-[28px] sm:rounded-[34px] p-5 sm:p-10 overflow-hidden transition-all">
         
-        {/* Subtle architectural vertical lines */}
+        {/* Subtle Specular Glass Reflection */}
+        <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-white/40 dark:bg-emerald-400/10 blur-3xl pointer-events-none"></div>
         <div className="absolute top-0 bottom-0 left-24 w-[1px] bg-[#2d5a3f]/10 pointer-events-none hidden md:block"></div>
         <div className="absolute top-0 bottom-0 right-28 w-[1px] bg-[#2d5a3f]/10 pointer-events-none hidden md:block"></div>
 
@@ -38,7 +37,7 @@ export default function HeroTelemetry({
           {/* Left Column: Refined Editorial Typography */}
           <div className="lg:col-span-7 space-y-3.5 sm:space-y-4">
             
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2d5a3f]/10 text-[#2d5a3f] dark:text-[#74c69d] text-xs font-medium">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full apple-glass-subtle text-[#2d5a3f] dark:text-[#74c69d] text-xs font-medium">
               <Leaf className="w-3.5 h-3.5" />
               <span>Chène Botanical Atelier // Est. 2026</span>
             </div>
@@ -59,7 +58,7 @@ export default function HeroTelemetry({
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-2 sm:pt-3">
               <button
                 onClick={onExploreWork}
-                className="px-5 py-3 bg-[#2d5a3f] hover:bg-[#234731] text-[#faf8f5] font-semibold text-xs rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+                className="px-5 py-3 apple-btn-primary font-semibold text-xs rounded-2xl flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
               >
                 <span>View Plant Collection</span>
                 <ArrowRight className="w-4 h-4" />
@@ -67,14 +66,10 @@ export default function HeroTelemetry({
 
               <button
                 onClick={onViewQueue}
-                className={`px-5 py-3 rounded-xl border font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px] ${
-                  isDarkMode 
-                    ? 'border-[#2c382f] hover:border-[#74c69d] text-[#e8e5dc] hover:bg-[#1b221d]' 
-                    : 'border-[#ded8cc] hover:border-[#2d5a3f] text-[#2d5a3f] hover:bg-[#faf8f5]'
-                }`}
+                className="px-5 py-3 rounded-2xl apple-glass-subtle font-semibold text-xs text-[#2d5a3f] dark:text-[#e8ede9] hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
               >
                 <span>Care Schedule</span>
-                <span className="px-2 py-0.5 rounded-full bg-[#2d5a3f]/10 text-[#2d5a3f] dark:text-[#74c69d] text-[11px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-[#2d5a3f]/15 text-[#2d5a3f] dark:text-[#74c69d] text-[11px] font-bold">
                   {urgentCount} Due Today
                 </span>
               </button>
@@ -85,9 +80,7 @@ export default function HeroTelemetry({
           {/* Right Column: Poster-Style Specimen Exhibition with Blossom & Stratified Jade Bars */}
           <div className="lg:col-span-5">
             
-            <div className={`relative border ${
-              isDarkMode ? 'border-[#28342c] bg-[#121614]' : 'border-[#e8e4dc] bg-[#faf8f5]'
-            } rounded-2xl p-4 shadow-sm overflow-hidden group`}>
+            <div className="relative apple-glass-subtle rounded-[24px] p-4 overflow-hidden group">
               
               {/* Top Label */}
               <div className="flex items-center justify-between text-xs mb-2.5 pb-2 border-b border-[#eee9df] dark:border-[#222b25]">
@@ -165,7 +158,7 @@ export default function HeroTelemetry({
                   <div className="z-10 flex items-center justify-between pt-1 text-xs">
                     <button
                       onClick={handleTestWater}
-                      className="px-3 py-1 bg-[#2d5a3f] hover:bg-[#234731] text-[#faf8f5] text-[11px] font-semibold rounded-full flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors"
+                      className="px-3 py-1 apple-btn-primary text-[11px] font-semibold rounded-full flex items-center gap-1.5 cursor-pointer"
                     >
                       <Droplets className="w-3 h-3" />
                       <span>{isWatering ? 'Hydrating...' : 'Water Garden'}</span>
