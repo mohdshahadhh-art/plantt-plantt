@@ -36,7 +36,8 @@ export default function SettingsModal({
   onUserUpdate,
   onLogout,
   cloudSyncStatus = 'synced',
-  onTriggerSync
+  onTriggerSync,
+  onOpenNotificationSettings
 }) {
   const [permission, setPermission] = useState(getNotificationPermission());
   const [testStatus, setTestStatus] = useState(null);
@@ -298,6 +299,20 @@ export default function SettingsModal({
               <div className="p-2 rounded-xl bg-[#2d5a3f]/10 text-[#2d5a3f] dark:text-[#74c69d] font-medium text-xs">
                 ✓ {testStatus}
               </div>
+            )}
+
+            {onOpenNotificationSettings && (
+              <button
+                type="button"
+                onClick={() => {
+                  playGentleTap();
+                  onClose();
+                  onOpenNotificationSettings();
+                }}
+                className="w-full py-2 px-3 rounded-xl apple-glass-subtle text-[#2d5a3f] dark:text-[#74c69d] font-semibold text-xs hover:scale-[1.01] transition-all cursor-pointer"
+              >
+                Open Full Notification Settings (Quiet Hours, Timezone & Email) →
+              </button>
             )}
           </div>
 

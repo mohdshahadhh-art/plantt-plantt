@@ -401,6 +401,66 @@ export default function AddPlantModal({
                   <span className="text-xs text-[#787265]">days</span>
                 </div>
               </div>
+
+              <div className="p-3 rounded-xl border border-[#eee9df] dark:border-[#263128] bg-[#faf8f5] dark:bg-[#141816] space-y-1">
+                <span className="text-[11px] font-semibold text-yellow-700 dark:text-yellow-400 flex items-center gap-1">
+                  <Sun className="w-3.5 h-3.5" /> Sunlight / Rotate
+                </span>
+                <div className="flex items-center gap-1">
+                  <input
+                    type="number"
+                    min="0"
+                    max="180"
+                    value={formData.intervals.rotate}
+                    onChange={(e) => setFormData({
+                      ...formData,
+                      intervals: { ...formData.intervals, rotate: parseInt(e.target.value) || 0 }
+                    })}
+                    className="w-full bg-white dark:bg-[#18201a] border border-[#ded8cc] dark:border-[#2a342d] rounded-lg p-1.5 font-bold text-center text-xs"
+                  />
+                  <span className="text-xs text-[#787265]">days</span>
+                </div>
+              </div>
+
+              <div className="p-3 rounded-xl border border-[#eee9df] dark:border-[#263128] bg-[#faf8f5] dark:bg-[#141816] space-y-1">
+                <span className="text-[11px] font-semibold text-teal-700 dark:text-teal-400 flex items-center gap-1">
+                  <CloudRain className="w-3.5 h-3.5" /> Mist
+                </span>
+                <div className="flex items-center gap-1">
+                  <input
+                    type="number"
+                    min="0"
+                    max="90"
+                    value={formData.intervals.mist}
+                    onChange={(e) => setFormData({
+                      ...formData,
+                      intervals: { ...formData.intervals, mist: parseInt(e.target.value) || 0 }
+                    })}
+                    className="w-full bg-white dark:bg-[#18201a] border border-[#ded8cc] dark:border-[#2a342d] rounded-lg p-1.5 font-bold text-center text-xs"
+                  />
+                  <span className="text-xs text-[#787265]">days</span>
+                </div>
+              </div>
+
+              <div className="p-3 rounded-xl border border-[#eee9df] dark:border-[#263128] bg-[#faf8f5] dark:bg-[#141816] space-y-1">
+                <span className="text-[11px] font-semibold text-purple-700 dark:text-purple-400 flex items-center gap-1">
+                  <RefreshCw className="w-3.5 h-3.5" /> Repot
+                </span>
+                <div className="flex items-center gap-1">
+                  <input
+                    type="number"
+                    min="0"
+                    max="730"
+                    value={formData.intervals.repot}
+                    onChange={(e) => setFormData({
+                      ...formData,
+                      intervals: { ...formData.intervals, repot: parseInt(e.target.value) || 0 }
+                    })}
+                    className="w-full bg-white dark:bg-[#18201a] border border-[#ded8cc] dark:border-[#2a342d] rounded-lg p-1.5 font-bold text-center text-xs"
+                  />
+                  <span className="text-xs text-[#787265]">days</span>
+                </div>
+              </div>
             </div>
           </div>
 

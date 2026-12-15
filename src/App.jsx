@@ -14,10 +14,35 @@ import SettingsModal from './components/SettingsModal';
 import ToastContainer from './components/ToastContainer';
 import LoginPage from './components/LoginPage';
 import IOSInstallPrompt from './components/IOSInstallPrompt';
+import NotificationsCenter from './components/NotificationsCenter';
+import NotificationSettingsView from './components/NotificationSettingsView';
 
 import { loadPlants, savePlants, loadActivityLogs, saveActivityLogs, loadSettings, saveSettings } from './utils/storage';
 import { collectGardenTasks, addDays, addHours } from './utils/dateUtils';
-import { checkAndNotifyDueTasks } from './utils/notificationManager';
+import { dispatchGeneratedNotifications } from './utils/notificationManager';
+import {
+  fetchNotificationCenterData,
+  syncSchedulesWithBackend,
+  markNotificationRead,
+  markAllNotificationsRead,
+  deleteNotificationById,
+  clearAllNotifications,
+  saveUserPreferences,
+  createCustomReminderForPlant,
+  toggleScheduleStatus,
+  deleteCustomSchedule,
+  recordCareCompletion,
+  runSchedulerCheckNow,
+  sendPendingTasksEmail,
+  createCustomEmailReminder,
+  updateCustomEmailReminder,
+  cancelEmailReminderById,
+  deleteEmailReminderById,
+  flushOfflineQueue,
+  getCachedNotifications,
+  getCachedSchedules,
+  getCachedPreferences
+} from './utils/notificationService';
 import { playWaterSound, playSuccessSound, playSnipSound, setSoundEnabled } from './utils/audioUtils';
 import { CARE_ACTIVITY_TYPES } from './data/plantCareEncyclopedia';
 import { 
@@ -25,6 +50,7 @@ import {
   pushStateToCloud, 
   fetchLatestCloudState, 
   onRemoteCloudUpdate, 
+  onRemoteNotificationEvent,
   getCloudSyncStatus,
   onSyncStatusChange 
 } from './utils/cloudSync';
@@ -84,6 +110,14 @@ export default function App() {
   const [activityLogs, setActivityLogs] = useState(() => loadActivityLogs(currentUserId));
   const [settings, setSettings] = useState(() => loadSettings(currentUserId));
 
+  // Persistent Notifications, Schedules & Preferences scoped to current user
+  const [notifications, setNotifications] = useState(() => getCachedNotifications(currentUserId));
+  const [schedules, setSchedules] = useState(() => getCachedSchedules(currentUserId));
+  const [notifPreferences, setNotifPreferences] = useState(() => getCachedPreferences(currentUserId, operator?.email));
+  const [schedulerMeta, setSchedulerMeta] = useState(null);
+  const [emailStatus, setEmailStatus] = useState(null);
+  const [emailRemindersData, setEmailRemindersData] = useState(null);
+
   const handleLoginSuccess = (operatorData) => {
     const newUserId = operatorData?.email || operatorData?.id || 'guest';
     activeUserRef.current = newUserId;
@@ -97,6 +131,11 @@ export default function App() {
     setPlants(userPlants);
     setActivityLogs(userLogs);
     setSettings(userSettings);
+    setNotifications(getCachedNotifications(newUserId));
+    setSchedules(getCachedSchedules(newUserId));
+    setNotifPreferences(getCachedPreferences(newUserId, operatorData?.email));
+    setEmailStatus(null);
+    setEmailRemindersData(null);
     setOperator(operatorData);
 
     // Fetch cloud state specifically for this user
@@ -128,6 +167,11 @@ export default function App() {
     setPlants(guestPlants);
     setActivityLogs(guestLogs);
     setSettings(guestSettings);
+    setNotifications(getCachedNotifications('guest'));
+    setSchedules(getCachedSchedules('guest'));
+    setNotifPreferences(getCachedPreferences('guest'));
+    setEmailStatus(null);
+    setEmailRemindersData(null);
     setOperator(null);
 
     setTimeout(() => {
@@ -193,9 +237,25 @@ export default function App() {
 
     const cleanupSync = initRealTimeCloudSync(() => currentUserId);
 
+    const unsubNotifs = onRemoteNotificationEvent((incomingNotifs) => {
+      if (!Array.isArray(incomingNotifs) || incomingNotifs.length === 0) return;
+      setNotifications((prev) => {
+        const merged = [
+          ...incomingNotifs,
+          ...prev.filter((item) => !incomingNotifs.some((n) => n.id === item.id))
+        ];
+        return merged;
+      });
+      dispatchGeneratedNotifications(incomingNotifs, currentUserId, addToast, (pid) => {
+        const target = plants.find((p) => p.id === pid);
+        if (target) setInspectingPlant(target);
+      });
+    });
+
     return () => {
       unsubStatus();
       unsubRemote();
+      unsubNotifs();
       cleanupSync?.();
     };
   }, [addToast, currentUserId]);
@@ -204,16 +264,75 @@ export default function App() {
     return collectGardenTasks(plants, settings.winterMode);
   }, [plants, settings.winterMode]);
 
-  // Periodic Reminder Loop (runs every 30 seconds)
+  const openPlantById = useCallback((plantId) => {
+    const target = plants.find((p) => p.id === plantId);
+    if (target) {
+      setInspectingPlant(target);
+    }
+  }, [plants]);
+
+  // Deep-link support from system notifications (?plant=<id> or Service Worker postMessage)
   useEffect(() => {
-    checkAndNotifyDueTasks(plants, settings.winterMode, addToast, currentUserId);
+    const params = new URLSearchParams(window.location.search);
+    const plantIdParam = params.get('plant');
+    if (plantIdParam) {
+      openPlantById(plantIdParam);
+    }
 
+    const handleSwMessage = (event) => {
+      if (event.data?.type === 'NOTIFICATION_NAVIGATE' && event.data?.actionUrl) {
+        try {
+          const url = new URL(event.data.actionUrl, window.location.origin);
+          const pid = url.searchParams.get('plant');
+          if (pid) openPlantById(pid);
+        } catch {}
+      }
+    };
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', handleSwMessage);
+    }
+    return () => {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.removeEventListener('message', handleSwMessage);
+      }
+    };
+  }, [openPlantById]);
+
+  // Sync schedules & hydrate persistent notifications on login, plant edits, or online reconnection
+  const refreshNotificationCenter = useCallback(async () => {
+    if (!operator) return;
+    await syncSchedulesWithBackend(currentUserId, plants, settings.winterMode, operator?.email || '');
+    const data = await fetchNotificationCenterData(currentUserId, plants, settings.winterMode, operator?.email || '');
+    setNotifications(data.notifications || []);
+    setSchedules(data.schedules || []);
+    if (data.preferences) setNotifPreferences(data.preferences);
+    if (data.schedulerMeta) setSchedulerMeta(data.schedulerMeta);
+    if (data.emailStatus) setEmailStatus(data.emailStatus);
+    if (data.emailRemindersData) setEmailRemindersData(data.emailRemindersData);
+    dispatchGeneratedNotifications(data.notifications || [], currentUserId, addToast, openPlantById);
+  }, [operator, currentUserId, plants, settings.winterMode, addToast, openPlantById]);
+
+  useEffect(() => {
+    if (!operator) return;
+    refreshNotificationCenter();
+
+    const handleOnline = async () => {
+      await flushOfflineQueue(currentUserId);
+      await refreshNotificationCenter();
+    };
+    window.addEventListener('online', handleOnline);
+
+    // Periodic foreground sync every 60s to catch any offline/background reminders
     const interval = setInterval(() => {
-      checkAndNotifyDueTasks(plants, settings.winterMode, addToast, currentUserId);
-    }, 30000);
+      refreshNotificationCenter();
+    }, 60000);
 
-    return () => clearInterval(interval);
-  }, [plants, settings.winterMode, addToast, currentUserId]);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      clearInterval(interval);
+    };
+  }, [operator, currentUserId, refreshNotificationCenter]);
 
   // Persist locally for current user ONLY when plants belong to activeUserRef
   useEffect(() => {
@@ -321,6 +440,12 @@ export default function App() {
       const updatedInspecting = updatedPlants.find((p) => p.id === plantId);
       setInspectingPlant(updatedInspecting);
     }
+
+    // Update persistent notification status & recalculate next schedule timestamp
+    recordCareCompletion(currentUserId, plantId, activity, settings.winterMode).then((res) => {
+      if (res?.notifications) setNotifications(res.notifications);
+      if (res?.schedules) setSchedules(res.schedules);
+    });
   };
 
   const handleSnoozeTask = (plantId, activity, amount, unit) => {
@@ -394,6 +519,14 @@ export default function App() {
     setPlants(updatedPlants);
     setActivityLogs((prev) => [...newLogs, ...prev]);
 
+    Promise.all(
+      waterDue.map((t) => recordCareCompletion(currentUserId, t.plantId, 'water', settings.winterMode))
+    ).then((results) => {
+      const last = results[results.length - 1];
+      if (last?.notifications) setNotifications(last.notifications);
+      if (last?.schedules) setSchedules(last.schedules);
+    });
+
     addToast({
       id: `toast-batch-water-${Date.now()}`,
       type: 'info',
@@ -442,6 +575,14 @@ export default function App() {
 
     setPlants(updatedPlants);
     setActivityLogs((prev) => [...newLogs, ...prev]);
+
+    Promise.all(
+      dueTasks.map((t) => recordCareCompletion(currentUserId, t.plantId, t.activity, settings.winterMode))
+    ).then((results) => {
+      const last = results[results.length - 1];
+      if (last?.notifications) setNotifications(last.notifications);
+      if (last?.schedules) setSchedules(last.schedules);
+    });
 
     addToast({
       id: `toast-batch-all-${Date.now()}`,
@@ -524,15 +665,38 @@ export default function App() {
         onOpenEncyclopediaModal={() => setIsEncyclopediaOpen(true)}
         onOpenHistoryModal={() => setIsHistoryOpen(true)}
         gardenTasks={gardenTasks}
-        onCompleteTask={handleCompleteTask}
+        notifications={notifications}
+        plants={plants}
+        preferences={notifPreferences}
+        onMarkNotificationRead={async (notifId, isRead) => {
+          const updated = await markNotificationRead(currentUserId, notifId, isRead);
+          setNotifications(updated);
+        }}
+        onMarkAllNotificationsRead={async () => {
+          const updated = await markAllNotificationsRead(currentUserId);
+          setNotifications(updated);
+        }}
+        onDeleteNotification={async (notifId) => {
+          const updated = await deleteNotificationById(currentUserId, notifId);
+          setNotifications(updated);
+        }}
+        onClearAllNotifications={async () => {
+          await clearAllNotifications(currentUserId);
+          setNotifications([]);
+        }}
+        onCompleteFromNotification={(notif) => {
+          if (notif.plant_id && notif.care_activity) {
+            handleCompleteTask(notif.plant_id, notif.care_activity);
+          }
+        }}
+        onOpenPlantFromNotification={openPlantById}
         onSnoozeTask={handleSnoozeTask}
-        onCompleteAllDue={handleBatchCompleteAllDue}
         soundEnabled={settings.soundEnabled}
         onToggleSound={() => {
           const next = !settings.soundEnabled;
           const newSettings = { ...settings, soundEnabled: next };
           setSettings(newSettings);
-          saveSettings(newSettings);
+          saveSettings(newSettings, currentUserId);
         }}
         isDarkMode={isDarkMode}
         onToggleTheme={toggleTheme}
@@ -635,6 +799,125 @@ export default function App() {
           />
         )}
 
+        {/* Tab 4: Notification Center & Schedule History */}
+        {activeTab === 'notifications' && (
+          <NotificationsCenter
+            notifications={notifications}
+            schedules={schedules}
+            plants={plants}
+            preferences={notifPreferences}
+            schedulerMeta={schedulerMeta}
+            emailStatus={emailStatus}
+            emailRemindersData={emailRemindersData}
+            userEmail={operator?.email || notifPreferences?.email_address || ''}
+            onMarkRead={async (notifId, isRead) => {
+              const updated = await markNotificationRead(currentUserId, notifId, isRead);
+              setNotifications(updated);
+            }}
+            onMarkAllRead={async () => {
+              const updated = await markAllNotificationsRead(currentUserId);
+              setNotifications(updated);
+            }}
+            onDeleteNotification={async (notifId) => {
+              const updated = await deleteNotificationById(currentUserId, notifId);
+              setNotifications(updated);
+            }}
+            onClearAll={async () => {
+              await clearAllNotifications(currentUserId);
+              setNotifications([]);
+            }}
+            onCompleteFromNotification={(notif) => {
+              if (notif.plant_id && notif.care_activity) {
+                handleCompleteTask(notif.plant_id, notif.care_activity);
+              }
+            }}
+            onSnoozeTask={handleSnoozeTask}
+            onOpenPlant={openPlantById}
+            onOpenNotificationSettings={() => setActiveTab('notification-settings')}
+            onToggleSchedule={async (schedId, isActive) => {
+              const updated = await toggleScheduleStatus(currentUserId, schedId, isActive);
+              setSchedules(updated);
+            }}
+            onDeleteSchedule={async (schedId) => {
+              const updated = await deleteCustomSchedule(currentUserId, schedId);
+              setSchedules(updated);
+            }}
+            onCreateCustomReminder={async (payload) => {
+              await createCustomReminderForPlant(currentUserId, payload);
+              await refreshNotificationCenter();
+            }}
+            onCreateCustomEmailReminder={async (payload) => {
+              const res = await createCustomEmailReminder(currentUserId, {
+                ...payload,
+                recipientEmail: operator?.email || notifPreferences?.email_address || '',
+                timezone: notifPreferences?.timezone || 'Asia/Kolkata'
+              });
+              await refreshNotificationCenter();
+              return res;
+            }}
+            onEditCustomEmailReminder={async (reminderId, payload) => {
+              const res = await updateCustomEmailReminder(currentUserId, reminderId, payload);
+              await refreshNotificationCenter();
+              return res;
+            }}
+            onCancelEmailReminder={async (reminderId) => {
+              const res = await cancelEmailReminderById(currentUserId, reminderId);
+              await refreshNotificationCenter();
+              return res;
+            }}
+            onDeleteEmailReminder={async (reminderId) => {
+              const res = await deleteEmailReminderById(currentUserId, reminderId);
+              await refreshNotificationCenter();
+              return res;
+            }}
+            onToggleAutoDailyEmails={async (enabled) => {
+              const saved = await saveUserPreferences(currentUserId, {
+                ...notifPreferences,
+                auto_daily_emails_enabled: Boolean(enabled)
+              });
+              setNotifPreferences(saved);
+              await refreshNotificationCenter();
+              return saved;
+            }}
+            onRunSchedulerNow={async (bypassQuiet = false) => {
+              await runSchedulerCheckNow(currentUserId, bypassQuiet);
+              await refreshNotificationCenter();
+            }}
+            onSendPendingEmail={async () => {
+              const res = await sendPendingTasksEmail(currentUserId, operator?.email || notifPreferences?.email_address);
+              await refreshNotificationCenter();
+              return res;
+            }}
+          />
+        )}
+
+        {/* Tab 5: Dedicated Notification Settings Page */}
+        {activeTab === 'notification-settings' && (
+          <NotificationSettingsView
+            preferences={notifPreferences}
+            userId={currentUserId}
+            userEmail={operator?.email || ''}
+            emailStatus={emailStatus}
+            onSavePreferences={async (prefsPayload) => {
+              const saved = await saveUserPreferences(currentUserId, prefsPayload);
+              setNotifPreferences(saved);
+              await syncSchedulesWithBackend(currentUserId, plants, settings.winterMode, operator?.email || '');
+              await refreshNotificationCenter();
+              return saved;
+            }}
+            onRunSchedulerNow={async (bypassQuiet = false) => {
+              await runSchedulerCheckNow(currentUserId, bypassQuiet);
+              await refreshNotificationCenter();
+            }}
+            onSendPendingEmail={async (emailOverride) => {
+              const res = await sendPendingTasksEmail(currentUserId, emailOverride || operator?.email || notifPreferences?.email_address);
+              await refreshNotificationCenter();
+              return res;
+            }}
+            onBackToNotifications={() => setActiveTab('notifications')}
+          />
+        )}
+
       </main>
 
       {/* Footer */}
@@ -681,8 +964,14 @@ export default function App() {
         isOpen={!!inspectingPlant}
         onClose={() => setInspectingPlant(null)}
         activityLogs={activityLogs}
+        plantSchedules={schedules.filter((s) => inspectingPlant && s.plant_id === inspectingPlant.id)}
+        preferences={notifPreferences}
         isWinterMode={settings.winterMode}
         onCompleteTask={handleCompleteTask}
+        onCreateCustomReminder={async (payload) => {
+          await createCustomReminderForPlant(currentUserId, payload);
+          await refreshNotificationCenter();
+        }}
         onEditPlant={(plant) => {
           setEditingPlant(plant);
           setIsAddModalOpen(true);
@@ -729,6 +1018,7 @@ export default function App() {
           setActivityLogs(loadActivityLogs(currentUserId));
           setSettings(loadSettings(currentUserId));
         }}
+        onOpenNotificationSettings={() => setActiveTab('notification-settings')}
       />
 
     </div>

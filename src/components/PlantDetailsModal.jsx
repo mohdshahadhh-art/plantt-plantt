@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   X, 
   Droplets, 
@@ -16,7 +16,9 @@ import {
   CheckCircle, 
   Info,
   Clock,
-  Sparkles
+  Sparkles,
+  Bell,
+  Plus
 } from 'lucide-react';
 import { CARE_ACTIVITY_TYPES, PLANT_SPECIES_LIBRARY } from '../data/plantCareEncyclopedia';
 import { calculateNextDueDate, evaluateTaskUrgency, formatDateFull } from '../utils/dateUtils';
@@ -37,12 +39,39 @@ export default function PlantDetailsModal({
   isOpen,
   onClose,
   activityLogs = [],
+  plantSchedules = [],
+  preferences,
   isWinterMode = false,
   onCompleteTask,
+  onCreateCustomReminder,
   onEditPlant,
   onDeletePlant
 }) {
+  const [customTitle, setCustomTitle] = useState('');
+  const [customDate, setCustomDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [customTime, setCustomTime] = useState(preferences?.preferred_time || '09:00');
+  const [customSavedMsg, setCustomSavedMsg] = useState('');
+
   if (!isOpen || !plant) return null;
+
+  const customPlantSchedules = plantSchedules.filter((s) => s.is_custom);
+
+  const handleAddPlantCustomReminder = async (e) => {
+    e.preventDefault();
+    if (!customTitle.trim() || !onCreateCustomReminder) return;
+    const scheduledIso = new Date(`${customDate}T${customTime || '09:00'}:00`).toISOString();
+    await onCreateCustomReminder({
+      plantId: plant.id,
+      plantName: plant.name,
+      careType: 'custom',
+      customLabel: customTitle.trim(),
+      nextReminderAt: scheduledIso,
+      frequency: 0
+    });
+    setCustomTitle('');
+    setCustomSavedMsg('Custom reminder scheduled!');
+    setTimeout(() => setCustomSavedMsg(''), 3000);
+  };
 
   const matchedSpecies = PLANT_SPECIES_LIBRARY.find(
     s => s.commonName.toLowerCase() === plant.species.toLowerCase() ||
@@ -241,6 +270,64 @@ export default function PlantDetailsModal({
                   <p className="mt-0.5">{matchedSpecies.careTips.sunlight}</p>
                 </div>
               </div>
+            </div>
+          )}
+
+          {/* Custom Plant Reminder Creator */}
+          {onCreateCustomReminder && (
+            <div className="p-4 rounded-2xl apple-glass-subtle space-y-2.5">
+              <div className="flex items-center justify-between">
+                <h4 className="font-serif font-bold text-sm text-[#1a3324] dark:text-[#faf8f5] flex items-center gap-1.5">
+                  <Bell className="w-4 h-4 text-[#2d5a3f] dark:text-[#74c69d]" />
+                  <span>Custom Reminder for {plant.name}</span>
+                </h4>
+                {customSavedMsg && (
+                  <span className="text-[11px] font-semibold text-[#2d5a3f] dark:text-[#74c69d]">
+                    ✓ {customSavedMsg}
+                  </span>
+                )}
+              </div>
+
+              <form onSubmit={handleAddPlantCustomReminder} className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  required
+                  value={customTitle}
+                  onChange={(e) => setCustomTitle(e.target.value)}
+                  placeholder="e.g. Check bottom roots or wipe leaves"
+                  className="flex-1 p-2 rounded-xl apple-glass-subtle text-xs"
+                />
+                <input
+                  type="date"
+                  value={customDate}
+                  onChange={(e) => setCustomDate(e.target.value)}
+                  className="p-2 rounded-xl apple-glass-subtle text-xs"
+                />
+                <input
+                  type="time"
+                  value={customTime}
+                  onChange={(e) => setCustomTime(e.target.value)}
+                  className="p-2 rounded-xl apple-glass-subtle text-xs"
+                />
+                <button
+                  type="submit"
+                  className="px-3.5 py-2 rounded-xl apple-btn-primary text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer shrink-0"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add</span>
+                </button>
+              </form>
+
+              {customPlantSchedules.length > 0 && (
+                <div className="space-y-1 pt-1">
+                  {customPlantSchedules.map((cs) => (
+                    <div key={cs.id} className="text-[11px] text-[#524c41] dark:text-[#9ea39a] flex items-center justify-between">
+                      <span>• {cs.custom_label}</span>
+                      <span>{new Date(cs.next_reminder_at).toLocaleString()}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 

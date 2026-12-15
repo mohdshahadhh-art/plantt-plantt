@@ -30,9 +30,16 @@ export default function Navbar({
   onOpenEncyclopediaModal,
   onOpenHistoryModal,
   gardenTasks,
-  onCompleteTask,
+  notifications = [],
+  plants = [],
+  preferences,
+  onMarkNotificationRead,
+  onMarkAllNotificationsRead,
+  onDeleteNotification,
+  onClearAllNotifications,
+  onCompleteFromNotification,
+  onOpenPlantFromNotification,
   onSnoozeTask,
-  onCompleteAllDue,
   soundEnabled,
   onToggleSound,
   isDarkMode,
@@ -47,7 +54,9 @@ export default function Navbar({
 
   const dueTasks = gardenTasks.filter(t => t.status === 'overdue' || t.status === 'due-today');
   const overdueCount = dueTasks.filter(t => t.status === 'overdue').length;
-  const todayCount = dueTasks.filter(t => t.status === 'due-today').length;
+  const unreadNotifications = notifications.filter(n => !n.is_read);
+  const unreadCount = unreadNotifications.length;
+  const hasOverdueUnread = unreadNotifications.some(n => n.status === 'overdue');
 
   useEffect(() => {
     function handleClickOutside(event) {
@@ -138,13 +147,31 @@ export default function Navbar({
               </button>
 
               <button
+                onClick={() => handleTabChange('notifications')}
+                className={`px-3.5 py-1.5 rounded-full transition-all cursor-pointer flex items-center gap-1.5 ${
+                  activeTab === 'notifications' || activeTab === 'notification-settings'
+                    ? 'apple-btn-primary font-semibold' 
+                    : 'text-[#5b5549] dark:text-[#a8b3aa] hover:text-[#1a3324] dark:hover:text-[#faf8f5] hover:bg-white/40 dark:hover:bg-white/5'
+                }`}
+              >
+                <span>Alerts</span>
+                {unreadCount > 0 && (
+                  <span className={`px-1.5 py-0.2 rounded-full text-[11px] font-bold ${
+                    hasOverdueUnread ? 'bg-[#c2410c] text-white' : 'bg-[#2d5a3f]/15 text-[#1a3324] dark:text-[#8bbfa0]'
+                  }`}>
+                    {unreadCount}
+                  </span>
+                )}
+              </button>
+
+              <button
                 onClick={() => {
                   playGentleTap();
                   onOpenEncyclopediaModal();
                 }}
                 className="px-3.5 py-1.5 rounded-full text-[#5b5549] dark:text-[#a8b3aa] hover:text-[#1a3324] dark:hover:text-[#faf8f5] hover:bg-white/40 dark:hover:bg-white/5 transition-all cursor-pointer"
               >
-                Plant Library
+                Library
               </button>
 
               <button
@@ -269,7 +296,7 @@ export default function Navbar({
                   className={`p-2 rounded-full relative transition-all cursor-pointer ${
                     showNotifications 
                       ? 'apple-btn-primary' 
-                      : dueTasks.length > 0 
+                      : unreadCount > 0 
                         ? 'bg-[#2d5a3f]/15 border border-[#2d5a3f]/30 text-[#2d5a3f] dark:text-[#74c69d]' 
                         : 'apple-glass-subtle text-[#5b5549] dark:text-[#a8b3aa]'
                   }`}
@@ -277,24 +304,30 @@ export default function Navbar({
                 >
                   <Bell className="w-4 h-4" />
                   
-                  {overdueCount > 0 ? (
-                    <span className="absolute -top-1 -right-1 px-1.5 py-0.2 bg-[#c2410c] text-white text-[10px] font-bold rounded-full shadow-xs">
-                      {overdueCount}
+                  {unreadCount > 0 && (
+                    <span className={`absolute -top-1 -right-1 px-1.5 py-0.2 text-white text-[10px] font-bold rounded-full shadow-xs ${
+                      hasOverdueUnread ? 'bg-[#c2410c]' : 'bg-[#2d5a3f]'
+                    }`}>
+                      {unreadCount}
                     </span>
-                  ) : todayCount > 0 ? (
-                    <span className="absolute -top-1 -right-1 px-1.5 py-0.2 bg-[#2d5a3f] text-white text-[10px] font-bold rounded-full shadow-xs">
-                      {todayCount}
-                    </span>
-                  ) : null}
+                  )}
                 </button>
 
                 {showNotifications && (
                   <NotificationDropdown
-                    tasks={gardenTasks}
+                    notifications={notifications}
+                    plants={plants}
+                    preferences={preferences}
                     onClose={() => setShowNotifications(false)}
-                    onCompleteTask={onCompleteTask}
+                    onMarkRead={onMarkNotificationRead}
+                    onMarkAllRead={onMarkAllNotificationsRead}
+                    onDeleteNotification={onDeleteNotification}
+                    onClearAll={onClearAllNotifications}
+                    onCompleteFromNotification={onCompleteFromNotification}
                     onSnoozeTask={onSnoozeTask}
-                    onCompleteAllDue={onCompleteAllDue}
+                    onOpenPlant={onOpenPlantFromNotification}
+                    onOpenFullHistory={() => handleTabChange('notifications')}
+                    onOpenNotificationSettings={() => handleTabChange('notification-settings')}
                   />
                 )}
               </div>
@@ -427,18 +460,26 @@ export default function Navbar({
           <span className="text-[10px] mt-0.5">Calendar</span>
         </button>
 
-        {/* Tab 4: Library Modal */}
+        {/* Tab 4: Alerts / Notification Center */}
         <button
-          onClick={() => {
-            playGentleTap();
-            onOpenEncyclopediaModal();
-          }}
-          className="flex flex-col items-center justify-center flex-1 py-1 rounded-2xl transition-all active:scale-95 cursor-pointer text-[#6c665a] dark:text-[#9ea39a] hover:text-[#1a3324] min-h-[44px]"
+          onClick={() => handleTabChange('notifications')}
+          className={`flex flex-col items-center justify-center flex-1 py-1 rounded-2xl transition-all active:scale-95 cursor-pointer relative min-h-[44px] ${
+            activeTab === 'notifications' || activeTab === 'notification-settings'
+              ? 'text-[#2d5a3f] dark:text-[#74c69d] font-semibold' 
+              : 'text-[#6c665a] dark:text-[#9ea39a] hover:text-[#1a3324]'
+          }`}
         >
-          <div className="px-3 py-1 rounded-full">
-            <BookOpen className="w-5 h-5" />
+          <div className={`px-3 py-1 rounded-full relative transition-colors ${activeTab === 'notifications' || activeTab === 'notification-settings' ? 'bg-[#2d5a3f]/15 dark:bg-[#74c69d]/20' : ''}`}>
+            <Bell className="w-5 h-5" />
+            {unreadCount > 0 && (
+              <span className={`absolute -top-0.5 right-0.5 px-1.5 py-0.2 rounded-full text-[9px] font-bold text-white shadow-xs ${
+                hasOverdueUnread ? 'bg-[#c2410c]' : 'bg-[#2d5a3f]'
+              }`}>
+                {unreadCount}
+              </span>
+            )}
           </div>
-          <span className="text-[10px] mt-0.5">Library</span>
+          <span className="text-[10px] mt-0.5">Alerts</span>
         </button>
 
         {/* Tab 5: Settings / More */}

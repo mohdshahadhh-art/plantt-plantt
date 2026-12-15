@@ -22,10 +22,15 @@ if (SUPABASE_URL && SUPABASE_ANON_KEY) {
   }
 }
 
+export function getSupabaseClient() {
+  return supabase;
+}
+
 let eventSource = null;
 let syncStatus = 'synced'; // 'synced' | 'syncing' | 'offline' | 'error'
 const statusListeners = new Set();
 const remoteUpdateListeners = new Set();
+const remoteNotificationListeners = new Set();
 
 export function getCloudSyncStatus() {
   return syncStatus;
@@ -51,26 +56,43 @@ export function onRemoteCloudUpdate(callback) {
   return () => remoteUpdateListeners.delete(callback);
 }
 
+export function onRemoteNotificationEvent(callback) {
+  remoteNotificationListeners.add(callback);
+  return () => remoteNotificationListeners.delete(callback);
+}
+
 function notifyRemoteUpdate(data) {
   remoteUpdateListeners.forEach(cb => {
     try { cb(data); } catch (e) {}
   });
 }
 
-// Initialize Real-Time Sync Stream
+function notifyRemoteNotifications(notifications) {
+  remoteNotificationListeners.forEach(cb => {
+    try { cb(notifications); } catch (e) {}
+  });
+}
+
+// Initialize Real-Time Sync Stream (Supabase Realtime + Local Backend SSE)
 export function initRealTimeCloudSync(getUserId) {
-  // If Supabase is active, subscribe to Supabase Realtime channel
+  const cleanups = [];
+
   if (supabase) {
     try {
       const channel = supabase
         .channel('public:plant_care_sync')
         .on('broadcast', { event: 'garden_update' }, (payload) => {
           if (payload?.payload?.senderId !== CLIENT_SESSION_ID) {
-            const currentUserId = getUserId ? getUserId() : null;
+            const currentUserId = getUserId ? String(getUserId()).toLowerCase().trim() : null;
             if (!payload?.payload?.targetUserId || payload?.payload?.targetUserId === currentUserId) {
-              console.info('[CloudSync] Remote garden update received via Supabase Realtime.');
               notifyRemoteUpdate(payload.payload.data);
             }
+          }
+        })
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications' }, (payload) => {
+          const currentUserId = getUserId ? String(getUserId()).toLowerCase().trim() : null;
+          if (payload?.new && (!currentUserId || payload.new.user_id === currentUserId)) {
+            notifyRemoteNotifications([payload.new]);
           }
         })
         .subscribe((status) => {
@@ -78,7 +100,7 @@ export function initRealTimeCloudSync(getUserId) {
             setSyncStatus('synced');
           }
         });
-      return () => supabase.removeChannel(channel);
+      cleanups.push(() => supabase.removeChannel(channel));
     } catch (err) {
       console.warn('[CloudSync] Supabase subscription failed, falling back to local sync:', err);
     }
@@ -100,13 +122,17 @@ export function initRealTimeCloudSync(getUserId) {
       eventSource.onmessage = (event) => {
         try {
           const payload = JSON.parse(event.data || '{}');
+          const currentUserId = getUserId ? String(getUserId()).toLowerCase().trim() : null;
+
           if (payload.type === 'sync_update' && payload.senderId !== CLIENT_SESSION_ID) {
-            const currentUserId = getUserId ? getUserId() : null;
             if (!payload.targetUserId || payload.targetUserId === currentUserId) {
-              console.info('[CloudSync] Live update received from another device.');
               setSyncStatus('syncing');
               notifyRemoteUpdate(payload.data);
               setTimeout(() => setSyncStatus('synced'), 600);
+            }
+          } else if (payload.type === 'notification_created' && Array.isArray(payload.notifications)) {
+            if (!payload.targetUserId || payload.targetUserId === currentUserId) {
+              notifyRemoteNotifications(payload.notifications);
             }
           }
         } catch (e) {
@@ -115,19 +141,26 @@ export function initRealTimeCloudSync(getUserId) {
       };
 
       eventSource.onerror = () => {
-        // Fallback gracefully without breaking UI
-        setSyncStatus('offline');
+        if (!supabase) {
+          setSyncStatus('offline');
+        }
       };
+
+      cleanups.push(() => {
+        if (eventSource) {
+          eventSource.close();
+          eventSource = null;
+        }
+      });
     } catch (e) {
-      setSyncStatus('offline');
+      if (!supabase) setSyncStatus('offline');
     }
   }
 
   return () => {
-    if (eventSource) {
-      eventSource.close();
-      eventSource = null;
-    }
+    cleanups.forEach((fn) => {
+      try { fn(); } catch (e) {}
+    });
   };
 }
 
