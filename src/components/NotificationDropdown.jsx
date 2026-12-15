@@ -15,6 +15,7 @@ import {
 import { CARE_ACTIVITY_TYPES } from '../data/plantCareEncyclopedia';
 import { getNotificationPermission, requestNotificationPermission, sendTestNotification } from '../utils/notificationManager';
 import { playWaterSound, playGentleTap } from '../utils/audioUtils';
+import { resolvePlantImageUrl, handlePlantImageError } from '../utils/imageUtils';
 
 const iconMap = {
   water: Droplets,
@@ -149,7 +150,8 @@ export default function NotificationDropdown({
                 }`}
               >
                 <img
-                  src={task.plantImage}
+                  src={resolvePlantImageUrl(task.plantImage)}
+                  onError={handlePlantImageError}
                   alt={task.plantName}
                   className="w-10 h-10 rounded-lg object-cover border border-[#2d5a3f]/20 shrink-0"
                 />

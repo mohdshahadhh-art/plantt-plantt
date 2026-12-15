@@ -14,6 +14,7 @@ import {
 import { CARE_ACTIVITY_TYPES } from '../data/plantCareEncyclopedia';
 import { formatDateFull, formatTime } from '../utils/dateUtils';
 import { playGentleTap } from '../utils/audioUtils';
+import { resolvePlantImageUrl, handlePlantImageError } from '../utils/imageUtils';
 
 const iconMap = {
   water: Droplets,
@@ -139,7 +140,8 @@ export default function CareHistoryModal({
                   <div className="flex items-center gap-3.5 min-w-0">
                     {plant?.imageUrl ? (
                       <img
-                        src={plant.imageUrl}
+                        src={resolvePlantImageUrl(plant.imageUrl)}
+                        onError={handlePlantImageError}
                         alt={log.plantName}
                         className="w-10 h-10 rounded-xl object-cover border border-[#2d5a3f]/20 shrink-0"
                       />

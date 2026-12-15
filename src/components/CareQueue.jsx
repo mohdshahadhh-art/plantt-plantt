@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { CARE_ACTIVITY_TYPES } from '../data/plantCareEncyclopedia';
 import { playWaterSound, playGentleTap } from '../utils/audioUtils';
+import { resolvePlantImageUrl, handlePlantImageError } from '../utils/imageUtils';
 
 const iconMap = {
   water: Droplets,
@@ -240,7 +241,8 @@ export default function CareQueue({
           className="flex items-center gap-3.5 min-w-0 cursor-pointer group flex-1"
         >
           <img
-            src={task.plantImage}
+            src={resolvePlantImageUrl(task.plantImage)}
+            onError={handlePlantImageError}
             alt={task.plantName}
             className="w-12 h-12 rounded-xl object-cover border border-[#2d5a3f]/20 shrink-0 group-hover:scale-105 transition-transform"
           />

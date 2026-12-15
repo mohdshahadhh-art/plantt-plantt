@@ -21,6 +21,7 @@ import {
 import { CARE_ACTIVITY_TYPES, PLANT_SPECIES_LIBRARY } from '../data/plantCareEncyclopedia';
 import { calculateNextDueDate, evaluateTaskUrgency, formatDateFull } from '../utils/dateUtils';
 import { playWaterSound, playGentleTap } from '../utils/audioUtils';
+import { resolvePlantImageUrl, handlePlantImageError } from '../utils/imageUtils';
 
 const iconMap = {
   water: Droplets,
@@ -60,7 +61,8 @@ export default function PlantDetailsModal({
         {/* Hero Banner */}
         <div className="relative h-64 w-full bg-[#f4f0e7] shrink-0 overflow-hidden">
           <img
-            src={plant.imageUrl}
+            src={resolvePlantImageUrl(plant.imageUrl)}
+            onError={handlePlantImageError}
             alt={plant.name}
             className="w-full h-full object-cover filter contrast-105"
           />

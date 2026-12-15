@@ -1,10 +1,12 @@
 // Chène Plant Care - Production Service Worker for Offline PWA Support & iOS/Android Push Notifications
-const CACHE_NAME = 'chene-plant-care-v1';
+const CACHE_NAME = 'chene-plant-care-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/favicon.svg'
+  '/favicon.svg',
+  '/default-avatar.jpg',
+  '/plants/fallback-plant.svg'
 ];
 
 self.addEventListener('install', (event) => {

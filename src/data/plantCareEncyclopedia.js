@@ -17,7 +17,7 @@ export const PLANT_SPECIES_LIBRARY = [
     repotIntervalDays: 365,
     rotateIntervalDays: 14,
     description: 'Famous Swiss Cheese Plant known for its iconic natural leaf perforations (fenestrations). Vigorous and rewarding grower.',
-    imageUrl: 'https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=600&q=80',
+    imageUrl: '/plants/monstera-deliciosa.jpg',
     careTips: {
       watering: 'Allow top 2-3 inches of soil to dry out between waterings.',
       fertilizing: 'Feed every 3 weeks in spring/summer with balanced liquid fertilizer.',
@@ -42,7 +42,7 @@ export const PLANT_SPECIES_LIBRARY = [
     repotIntervalDays: 730,
     rotateIntervalDays: 30,
     description: 'Indestructible architectural upright leaves. One of the best natural air-purifying houseplants that tolerates neglect.',
-    imageUrl: 'https://images.unsplash.com/photo-1593482892290-f54927ae1bf6?auto=format&fit=crop&w=600&q=80',
+    imageUrl: '/plants/snake-plant.jpg',
     careTips: {
       watering: 'Let soil completely dry out. In winter, water only once a month.',
       fertilizing: 'Feed sparingly twice a year during growing season.',
@@ -67,7 +67,7 @@ export const PLANT_SPECIES_LIBRARY = [
     repotIntervalDays: 365,
     rotateIntervalDays: 14,
     description: 'Dramatic violin-shaped leathery leaves that make an impressive interior statement piece. Prefers consistent environments.',
-    imageUrl: 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80',
+    imageUrl: '/plants/fiddle-leaf-fig.jpg',
     careTips: {
       watering: 'Water thoroughly when top 2 inches dry out. Needs pot with excellent drainage.',
       fertilizing: 'High nitrogen formula once a month during spring and summer.',
@@ -92,7 +92,7 @@ export const PLANT_SPECIES_LIBRARY = [
     repotIntervalDays: 365,
     rotateIntervalDays: 21,
     description: 'Cascading vine with heart-shaped emerald leaves splashed with golden variegation. Fast-growing and forgiving.',
-    imageUrl: 'https://images.unsplash.com/photo-1596724817758-54c798ca0f90?auto=format&fit=crop&w=600&q=80',
+    imageUrl: '/plants/golden-pothos.jpg',
     careTips: {
       watering: 'Water when top 50% of potting mix is dry. Leaves droop slightly when thirsty.',
       fertilizing: 'Monthly liquid plant food in spring and summer.',
@@ -117,7 +117,7 @@ export const PLANT_SPECIES_LIBRARY = [
     repotIntervalDays: 365,
     rotateIntervalDays: 21,
     description: 'Glossy dark green leaves with elegant pure white spathe blooms. Expressive communicator: wilts dramatically when dry, rebounds quickly.',
-    imageUrl: 'https://images.unsplash.com/photo-1593691509543-c55fb32e7355?auto=format&fit=crop&w=600&q=80',
+    imageUrl: '/plants/peace-lily.jpg',
     careTips: {
       watering: 'Keep soil evenly moist but never waterlogged. Sensitive to tap water chlorine/fluoride.',
       fertilizing: 'Half-strength balanced organic fertilizer every 6 weeks.',
@@ -142,7 +142,7 @@ export const PLANT_SPECIES_LIBRARY = [
     repotIntervalDays: 730,
     rotateIntervalDays: 30,
     description: 'Glossy waxy leaves rising from potato-like underground rhizomes that store water. Thrives on minimal care.',
-    imageUrl: 'https://images.unsplash.com/photo-1632207691143-643e2a9a9361?auto=format&fit=crop&w=600&q=80',
+    imageUrl: '/plants/zz-plant.jpg',
     careTips: {
       watering: 'Water only when potting soil is bone dry all the way down. Extremely drought tolerant.',
       fertilizing: 'Feed once in spring and once in midsummer.',
@@ -167,7 +167,7 @@ export const PLANT_SPECIES_LIBRARY = [
     repotIntervalDays: 365,
     rotateIntervalDays: 14,
     description: 'Arching ribbons with cheerful white and green stripes. Produces dainty white flowers and tiny trailing baby plantlets ("spiderettes").',
-    imageUrl: 'https://images.unsplash.com/photo-1572688484437-25826da81404?auto=format&fit=crop&w=600&q=80',
+    imageUrl: '/plants/spider-plant.jpg',
     careTips: {
       watering: 'Water moderately when top inch is dry. Rainwater or filtered water prevents brown leaf tips.',
       fertilizing: 'Light feed every 4 weeks in warm months.',
@@ -192,7 +192,7 @@ export const PLANT_SPECIES_LIBRARY = [
     repotIntervalDays: 730,
     rotateIntervalDays: 21,
     description: 'Plump soothing gel-filled succulent spears. Renowned for burn-soothing properties and modern geometric beauty.',
-    imageUrl: 'https://images.unsplash.com/photo-1567689578283-8ede23e3e3b2?auto=format&fit=crop&w=600&q=80',
+    imageUrl: '/plants/aloe-vera.jpg',
     careTips: {
       watering: 'Deep drenching followed by complete drying out. Overwatering causes mushy stems.',
       fertilizing: 'Dilute succulent food once or twice per year.',
@@ -217,7 +217,7 @@ export const PLANT_SPECIES_LIBRARY = [
     repotIntervalDays: 365,
     rotateIntervalDays: 14,
     description: 'Lush feathery fronds creating an opulent cascading fountain of greenery. Perfect for bathrooms and humid spaces.',
-    imageUrl: 'https://images.unsplash.com/photo-1599598425947-320c1561074a?auto=format&fit=crop&w=600&q=80',
+    imageUrl: '/plants/boston-fern.jpg',
     careTips: {
       watering: 'Keep soil consistently damp, never dry. Soak thoroughly when surface feels faintly dry.',
       fertilizing: 'Mild liquid feed every 3 weeks in active growth.',
@@ -242,7 +242,7 @@ export const PLANT_SPECIES_LIBRARY = [
     repotIntervalDays: 365,
     rotateIntervalDays: 14,
     description: 'Spectacular wavy sword leaves patterned like reptile scales with vibrant purple underbellies. Leaves fold up at night in prayer.',
-    imageUrl: 'https://images.unsplash.com/photo-1620127682252-7e048f07ff03?auto=format&fit=crop&w=600&q=80',
+    imageUrl: '/plants/calathea-rattlesnake.jpg',
     careTips: {
       watering: 'Soil should stay mildly moist. Strictly use distilled, reverse osmosis, or rainwater.',
       fertilizing: 'Quarter-strength fertilizer once a month.',
@@ -267,7 +267,7 @@ export const PLANT_SPECIES_LIBRARY = [
     repotIntervalDays: 365,
     rotateIntervalDays: 7, // Highly phototropic! Needs frequent rotating
     description: 'Coin-shaped disc leaves on arching petioles, symbolizing wealth and good fortune. Regularly sprouts baby pups.',
-    imageUrl: 'https://images.unsplash.com/photo-1597055181374-4b5b7b0d7714?auto=format&fit=crop&w=600&q=80',
+    imageUrl: '/plants/pilea-peperomioides.jpg',
     careTips: {
       watering: 'Water when top 1-2 inches are dry. If leaves cup inward, it may need more water.',
       fertilizing: 'Monthly balanced houseplant food during spring/summer.',
@@ -292,7 +292,7 @@ export const PLANT_SPECIES_LIBRARY = [
     repotIntervalDays: 730,
     rotateIntervalDays: 14,
     description: 'Exquisite exotic blooms that last for 2-3 months. Grown in coarse bark medium with exposed silver-green aerial roots.',
-    imageUrl: 'https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=600&q=80',
+    imageUrl: '/plants/moth-orchid.jpg',
     careTips: {
       watering: 'Run lukewarm water through bark mix for 30 seconds, drain completely. Never let water sit in leaf crown.',
       fertilizing: 'Weakly, weekly: 1/4 strength orchid food.',

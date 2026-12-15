@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertTriangle, Droplets, X } from 'lucide-react';
+import { AlertTriangle, CheckCircle, Droplets, X } from 'lucide-react';
 
 export default function ToastContainer({ toasts, onDismiss, onAction }) {
   if (!toasts || toasts.length === 0) return null;

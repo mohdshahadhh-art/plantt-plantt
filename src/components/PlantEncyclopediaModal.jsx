@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { PLANT_SPECIES_LIBRARY } from '../data/plantCareEncyclopedia';
 import { playWaterSound, playGentleTap } from '../utils/audioUtils';
+import { resolvePlantImageUrl, handlePlantImageError } from '../utils/imageUtils';
 
 export default function PlantEncyclopediaModal({
   isOpen,
@@ -122,7 +123,8 @@ export default function PlantEncyclopediaModal({
             >
               <div className="flex items-start gap-3.5">
                 <img
-                  src={sp.imageUrl}
+                  src={resolvePlantImageUrl(sp.imageUrl)}
+                  onError={handlePlantImageError}
                   alt={sp.commonName}
                   className="w-20 h-20 rounded-xl object-cover border border-[#2d5a3f]/20 shrink-0 group-hover:scale-105 transition-transform"
                 />

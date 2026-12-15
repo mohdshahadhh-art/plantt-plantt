@@ -148,7 +148,8 @@ export default function SettingsModal({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <img
-                  src={currentOperator?.picture || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(currentOperator?.name || 'User')}`}
+                  src={currentOperator?.picture || '/default-avatar.jpg'}
+                  onError={(e) => { e.currentTarget.src = '/default-avatar.jpg'; }}
                   alt="Profile"
                   className="w-10 h-10 rounded-full border border-[#2d5a3f]/30 object-cover shadow-xs"
                 />

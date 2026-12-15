@@ -3,21 +3,24 @@
 import { playNotificationSound } from './audioUtils';
 import { collectGardenTasks } from './dateUtils';
 
-const NOTIFIED_CACHE_KEY = 'plant_notified_cache_v1';
+function getNotifiedCacheKey(userId = null) {
+  const safeId = userId ? String(userId).toLowerCase().trim().replace(/[^a-z0-9_.-]/g, '_') : 'guest';
+  return `plant_notified_cache_${safeId}`;
+}
 
 // Read previously notified cache from localStorage
-function getNotifiedCache() {
+function getNotifiedCache(userId = null) {
   try {
-    const raw = localStorage.getItem(NOTIFIED_CACHE_KEY);
+    const raw = localStorage.getItem(getNotifiedCacheKey(userId));
     return raw ? JSON.parse(raw) : {};
   } catch {
     return {};
   }
 }
 
-function saveNotifiedCache(cache) {
+function saveNotifiedCache(cache, userId = null) {
   try {
-    localStorage.setItem(NOTIFIED_CACHE_KEY, JSON.stringify(cache));
+    localStorage.setItem(getNotifiedCacheKey(userId), JSON.stringify(cache));
   } catch (e) {
     console.debug('Failed to save notified cache', e);
   }
@@ -162,11 +165,11 @@ export async function sendTestNotification() {
 }
 
 // Periodic Reminder Engine: Evaluates overdue & due-today tasks
-export function checkAndNotifyDueTasks(plants, isWinterMode, addToast) {
+export function checkAndNotifyDueTasks(plants, isWinterMode, addToast, userId = null) {
   const tasks = collectGardenTasks(plants, isWinterMode);
   const now = new Date();
   const todayStr = now.toISOString().slice(0, 10);
-  const notifiedCache = getNotifiedCache();
+  const notifiedCache = getNotifiedCache(userId);
 
   let hasNotifiedAudio = false;
 
@@ -216,5 +219,5 @@ export function checkAndNotifyDueTasks(plants, isWinterMode, addToast) {
     }
   });
 
-  saveNotifiedCache(notifiedCache);
+  saveNotifiedCache(notifiedCache, userId);
 }

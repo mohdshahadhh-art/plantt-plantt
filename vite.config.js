@@ -142,7 +142,7 @@ function cloudSyncPlugin() {
                 id: data.id || `google-user-${Date.now()}`,
                 name: data.name || 'Google User',
                 email: data.email || 'user@gmail.com',
-                picture: data.picture || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
+                picture: data.picture || '/default-avatar.jpg',
                 authProvider: 'google',
                 verified: true,
                 role: 'Botanical Curator',

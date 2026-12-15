@@ -27,6 +27,7 @@ export default function LoginPage({ onLoginSuccess, isDarkMode, onToggleTheme })
       id: email || 'user-01',
       name: email.split('@')[0] || 'Botanical Caretaker',
       email: email,
+      picture: '/default-avatar.jpg',
       role: 'Collection Curator',
       authProvider: email.includes('gmail') ? 'google' : 'email',
       verified: true,
@@ -168,7 +169,11 @@ export default function LoginPage({ onLoginSuccess, isDarkMode, onToggleTheme })
                 {/* TOP HALF: White Blossom Branches on Verdant Garden Mound */}
                 <div className="relative h-[56%] w-full overflow-hidden flex items-end justify-center">
                   <img
-                    src="https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=800&q=80"
+                    src="/plants/cherry-blossom.jpg"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = '/plants/fallback-plant.svg';
+                    }}
                     alt="Blossom branch and garden landscape"
                     className="w-full h-full object-cover filter contrast-105 brightness-95 opacity-90 group-hover:scale-102 transition-transform duration-700"
                   />

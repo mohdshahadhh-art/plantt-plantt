@@ -111,7 +111,11 @@ export default function HeroTelemetry({
                 {/* Top Half: Blossom Branch and Garden Mound */}
                 <div className="relative h-[55%] w-full overflow-hidden flex items-end justify-center">
                   <img
-                    src="https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=700&q=80"
+                    src="/plants/cherry-blossom.jpg"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = '/plants/fallback-plant.svg';
+                    }}
                     alt="Botanical Blossom Specimen"
                     className="w-full h-full object-cover filter contrast-105 opacity-90 group-hover:scale-102 transition-transform duration-700"
                   />

@@ -14,6 +14,7 @@ import {
 import { CARE_ACTIVITY_TYPES } from '../data/plantCareEncyclopedia';
 import { calculateNextDueDate, isSameDay } from '../utils/dateUtils';
 import { playWaterSound, playGentleTap } from '../utils/audioUtils';
+import { resolvePlantImageUrl, handlePlantImageError } from '../utils/imageUtils';
 
 export default function CareCalendar({ 
   plants, 
@@ -280,7 +281,8 @@ export default function CareCalendar({
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <img
-                          src={ev.plantImage}
+                          src={resolvePlantImageUrl(ev.plantImage)}
+                          onError={handlePlantImageError}
                           alt={ev.plantName}
                           className="w-10 h-10 rounded-lg object-cover border border-[#2d5a3f]/20 shrink-0"
                         />

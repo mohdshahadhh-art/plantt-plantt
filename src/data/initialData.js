@@ -21,7 +21,7 @@ export const INITIAL_PLANTS = [
     health: 'Thriving',
     petSafe: false,
     acquiredDate: '2024-03-15',
-    imageUrl: 'https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=600&q=80',
+    imageUrl: '/plants/monstera-deliciosa.jpg',
     notes: 'Placed by the east-facing window. Pushing out a giant new fenestrated leaf!',
     // Care intervals in days
     intervals: {
@@ -54,7 +54,7 @@ export const INITIAL_PLANTS = [
     health: 'Thriving',
     petSafe: false,
     acquiredDate: '2023-11-20',
-    imageUrl: 'https://images.unsplash.com/photo-1593482892290-f54927ae1bf6?auto=format&fit=crop&w=600&q=80',
+    imageUrl: '/plants/snake-plant.jpg',
     notes: 'Very hardy. Only water when the soil is completely dry from top to bottom.',
     intervals: {
       water: 14,
@@ -85,7 +85,7 @@ export const INITIAL_PLANTS = [
     health: 'Healthy',
     petSafe: false,
     acquiredDate: '2024-01-10',
-    imageUrl: 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80',
+    imageUrl: '/plants/fiddle-leaf-fig.jpg',
     notes: 'Sensitive to drafts. Clean leaves monthly with microfiber cloth.',
     intervals: {
       water: 8,
@@ -116,7 +116,7 @@ export const INITIAL_PLANTS = [
     health: 'Thriving',
     petSafe: true,
     acquiredDate: '2024-05-01',
-    imageUrl: 'https://images.unsplash.com/photo-1597055181374-4b5b7b0d7714?auto=format&fit=crop&w=600&q=80',
+    imageUrl: '/plants/pilea-peperomioides.jpg',
     notes: 'Has 2 baby pups sprouting! Rotates towards the monitor light weekly.',
     intervals: {
       water: 6,
@@ -147,7 +147,7 @@ export const INITIAL_PLANTS = [
     health: 'Needs Attention',
     petSafe: false,
     acquiredDate: '2024-02-14',
-    imageUrl: 'https://images.unsplash.com/photo-1593691509543-c55fb32e7355?auto=format&fit=crop&w=600&q=80',
+    imageUrl: '/plants/peace-lily.jpg',
     notes: 'Leaves droop quickly when thirsty. Showing 2 fresh white blooms.',
     intervals: {
       water: 5,

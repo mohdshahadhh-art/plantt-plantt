@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { PLANT_SPECIES_LIBRARY } from '../data/plantCareEncyclopedia';
 import { playWaterSound, playGentleTap } from '../utils/audioUtils';
-import { compressImageFile } from '../utils/imageUtils';
+import { compressImageFile, DEFAULT_PLANT_IMAGE, resolvePlantImageUrl, handlePlantImageError } from '../utils/imageUtils';
 
 export default function AddPlantModal({ 
   isOpen, 
@@ -34,7 +34,7 @@ export default function AddPlantModal({
     light: 'Bright indirect',
     health: 'Thriving',
     petSafe: true,
-    imageUrl: 'https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=600&q=80',
+    imageUrl: DEFAULT_PLANT_IMAGE,
     notes: '',
     intervals: {
       water: 7,
@@ -71,7 +71,7 @@ export default function AddPlantModal({
         light: 'Bright indirect',
         health: 'Thriving',
         petSafe: false,
-        imageUrl: 'https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=600&q=80',
+        imageUrl: DEFAULT_PLANT_IMAGE,
         notes: '',
         intervals: {
           water: 7,
@@ -411,7 +411,8 @@ export default function AddPlantModal({
             </label>
             <div className="flex items-center gap-3.5">
               <img
-                src={formData.imageUrl}
+                src={resolvePlantImageUrl(formData.imageUrl)}
+                onError={handlePlantImageError}
                 alt="Preview"
                 className="w-16 h-16 rounded-xl object-cover border border-[#ded8cc] shrink-0"
               />

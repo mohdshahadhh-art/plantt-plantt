@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#f4f0e7"/>
+  <circle cx="300" cy="215" r="120" fill="#e6efe8"/>
+  <path d="M300 325V175" stroke="#2d5a3f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M300 245C255 245 225 215 225 170C270 170 300 200 300 245Z" fill="#447b59"/>
+  <path d="M300 215C345 215 375 185 375 140C330 140 300 170 300 215Z" fill="#2d5a3f"/>
+  <path d="M300 185C275 155 275 120 300 95C325 120 325 155 300 185Z" fill="#659d79"/>
+  <path d="M245 325H355L342 380H258L245 325Z" fill="#c79b76"/>
+  <rect x="237" y="315" width="126" height="14" rx="7" fill="#b3845e"/>
+</svg>

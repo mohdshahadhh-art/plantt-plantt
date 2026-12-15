@@ -1,6 +1,7 @@
 // LocalStorage persistence and JSON Backup / Restore utilities with Multi-User Isolation (v3)
 
 import { INITIAL_ACTIVITY_LOGS, INITIAL_PLANTS } from '../data/initialData';
+import { migratePlantImages } from './imageUtils';
 
 const STORAGE_VERSION = 'v3';
 
@@ -17,7 +18,11 @@ export function loadPlants(userId = null) {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
+        const { plants: repaired, changed } = migratePlantImages(parsed);
+        if (changed) {
+          savePlants(repaired, safeId);
+        }
+        return repaired;
       }
     }
 

@@ -203,7 +203,8 @@ export default function Navbar({
                   title={`Signed in as ${currentOperator.name} (${currentOperator.email})`}
                 >
                   <img
-                    src={currentOperator.picture || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(currentOperator.name || 'User')}`}
+                    src={currentOperator.picture || '/default-avatar.jpg'}
+                    onError={(e) => { e.currentTarget.src = '/default-avatar.jpg'; }}
                     alt={currentOperator.name}
                     className="w-6 h-6 rounded-full object-cover shrink-0 border border-[#2d5a3f]/20"
                   />

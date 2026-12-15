@@ -29,6 +29,7 @@ import {
   onSyncStatusChange 
 } from './utils/cloudSync';
 import { getCurrentUser, signOutGoogle } from './utils/googleAuth';
+import { migratePlantImages } from './utils/imageUtils';
 
 export default function App() {
   const [operator, setOperator] = useState(() => {
@@ -101,7 +102,8 @@ export default function App() {
     // Fetch cloud state specifically for this user
     fetchLatestCloudState(newUserId).then((remoteData) => {
       if (remoteData?.plants && remoteData.plants.length > 0) {
-        setPlants(remoteData.plants);
+        const { plants: repairedPlants } = migratePlantImages(remoteData.plants);
+        setPlants(repairedPlants);
         if (remoteData.activityLogs) setActivityLogs(remoteData.activityLogs);
         if (remoteData.settings) setSettings(prev => ({ ...prev, ...remoteData.settings }));
       }
@@ -170,7 +172,10 @@ export default function App() {
     const unsubRemote = onRemoteCloudUpdate((remoteData) => {
       if (remoteData) {
         isRemoteUpdatingRef.current = true;
-        if (remoteData.plants) setPlants(remoteData.plants);
+        if (remoteData.plants) {
+          const { plants: repairedPlants } = migratePlantImages(remoteData.plants);
+          setPlants(repairedPlants);
+        }
         if (remoteData.activityLogs) setActivityLogs(remoteData.activityLogs);
         if (remoteData.settings) setSettings(prev => ({ ...prev, ...remoteData.settings }));
         addToast({
@@ -201,14 +206,14 @@ export default function App() {
 
   // Periodic Reminder Loop (runs every 30 seconds)
   useEffect(() => {
-    checkAndNotifyDueTasks(plants, settings.winterMode, addToast);
+    checkAndNotifyDueTasks(plants, settings.winterMode, addToast, currentUserId);
 
     const interval = setInterval(() => {
-      checkAndNotifyDueTasks(plants, settings.winterMode, addToast);
+      checkAndNotifyDueTasks(plants, settings.winterMode, addToast, currentUserId);
     }, 30000);
 
     return () => clearInterval(interval);
-  }, [plants, settings.winterMode, addToast]);
+  }, [plants, settings.winterMode, addToast, currentUserId]);
 
   // Persist locally for current user ONLY when plants belong to activeUserRef
   useEffect(() => {
@@ -711,17 +716,20 @@ export default function App() {
         cloudSyncStatus={cloudSyncStatus}
         onTriggerSync={async () => {
           await pushStateToCloud({ plants, activityLogs, settings, user: operator });
-          const remote = await fetchLatestCloudState();
-          if (remote?.plants) setPlants(remote.plants);
+          const remote = await fetchLatestCloudState(currentUserId);
+          if (remote?.plants) {
+            const { plants: repairedPlants } = migratePlantImages(remote.plants);
+            setPlants(repairedPlants);
+          }
         }}
         onUpdateSettings={(newSettings) => {
           setSettings(newSettings);
-          saveSettings(newSettings);
+          saveSettings(newSettings, currentUserId);
         }}
         onRestoreData={() => {
-          setPlants(loadPlants());
-          setActivityLogs(loadActivityLogs());
-          setSettings(loadSettings());
+          setPlants(loadPlants(currentUserId));
+          setActivityLogs(loadActivityLogs(currentUserId));
+          setSettings(loadSettings(currentUserId));
         }}
       />
 

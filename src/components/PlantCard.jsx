@@ -14,6 +14,7 @@ import {
 import { CARE_ACTIVITY_TYPES } from '../data/plantCareEncyclopedia';
 import { calculateNextDueDate, evaluateTaskUrgency } from '../utils/dateUtils';
 import { playWaterSound, playGentleTap } from '../utils/audioUtils';
+import { resolvePlantImageUrl, handlePlantImageError } from '../utils/imageUtils';
 
 const iconMap = {
   water: Droplets,
@@ -74,7 +75,8 @@ export default function PlantCard({
         onClick={() => onOpenDetails(plant)}
       >
         <img
-          src={plant.imageUrl}
+          src={resolvePlantImageUrl(plant.imageUrl)}
+          onError={handlePlantImageError}
           alt={plant.name}
           className="w-full h-full object-cover filter contrast-105 brightness-95 group-hover:scale-105 transition-transform duration-700"
         />
